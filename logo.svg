@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 210" role="img" aria-labelledby="title">
+  <title id="title">Genç Turizmciler kurbağa maskotu logosu</title>
+  <path d="M37 139c-18 17-28 43-25 64 1 5 7 7 11 3 12-13 25-16 38-9 13 7 25 7 37-1 13-9 27-9 41 0 13 8 26 8 39 1 13-7 26-4 38 9 4 4 10 2 11-3 3-21-7-47-25-64" fill="#55b94c" stroke="#073b3c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 147c2-40 24-69 56-82 18-8 35-10 48-10s30 2 48 10c32 13 54 42 56 82-2 33-27 53-61 60-29 6-57 8-86 4-36-5-59-25-61-64Z" fill="#58bf4e" stroke="#073b3c" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M72 79c-24-9-33-29-28-49 4-17 17-25 34-23 19 2 29 18 29 44" fill="#50b947" stroke="#073b3c" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M184 51c0-26 10-42 29-44 17-2 30 6 34 23 5 20-4 40-28 49" fill="#50b947" stroke="#073b3c" stroke-width="9" stroke-linejoin="round"/>
+  <circle cx="78" cy="47" r="24" fill="#fff" stroke="#073b3c" stroke-width="7"/><circle cx="78" cy="47" r="14" fill="#073b3c"/><circle cx="83" cy="41" r="5" fill="#fff"/>
+  <circle cx="202" cy="47" r="24" fill="#fff" stroke="#073b3c" stroke-width="7"/><circle cx="202" cy="47" r="14" fill="#073b3c"/><circle cx="207" cy="41" r="5" fill="#fff"/>
+  <ellipse cx="79" cy="117" rx="13" ry="7" fill="#f28b91"/><ellipse cx="201" cy="117" rx="13" ry="7" fill="#f28b91"/>
+  <path d="M103 118c14 21 59 21 74 0" fill="none" stroke="#073b3c" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="220" cy="111" r="18" fill="#ffe8a6" stroke="#073b3c" stroke-width="5"/><path d="m222 98-5 13 12-4-10 17 3-12-11 3Z" fill="#df5349" stroke="#073b3c" stroke-width="2" stroke-linejoin="round"/>
+</svg>
