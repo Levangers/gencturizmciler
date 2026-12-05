@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genç Turizmciler</title>
+  <style>
+    :root { --turquoise: #14aaa8; --ink: #16302f; --paper: #f4f7f6; --white: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--paper); }
+    a { color: inherit; text-decoration: none; }
+    .topbar { background: var(--ink); color: white; font-family: Arial, sans-serif; font-size: 13px; padding: 8px 5%; }
+    .masthead { text-align: center; padding: 24px 20px 20px; background: white; }
+    .brand { display: inline-block; background: var(--turquoise); color: white; font-family: Arial, sans-serif; font-size: clamp(34px, 7vw, 72px); font-weight: 900; letter-spacing: -3px; padding: 12px 28px; }
+    nav { border-top: 1px solid #d8dfdd; border-bottom: 3px solid var(--ink); background: white; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; }
+    nav a { display: block; padding: 15px 22px; font-family: Arial, sans-serif; font-weight: 800; font-size: 14px; text-transform: uppercase; }
+    nav a:hover { color: var(--turquoise); }
+    main { max-width: 1180px; margin: 32px auto; padding: 0 20px; }
+    .lead-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; }
+    .lead { position: relative; min-height: 420px; border-radius: 4px; overflow: hidden; background: linear-gradient(135deg, #9ccdc7, #376d68); }
+    .lead::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 45%, rgba(8,42,40,.92)); }
+    .lead-copy { position: absolute; left: 30px; right: 30px; bottom: 28px; color: white; }
+    .eyebrow { display: inline-block; background: var(--turquoise); color: white; font-family: Arial, sans-serif; font-weight: 800; font-size: 12px; text-transform: uppercase; padding: 6px 8px; }
+    .lead h1 { margin: 12px 0 8px; font-size: clamp(32px, 5vw, 52px); line-height: .95; }
+    .side-news { display: grid; gap: 16px; }
+    .card { border-top: 5px solid var(--turquoise); background: white; padding: 18px; }
+    .card h2 { font-size: 22px; margin: 10px 0 8px; }
+    .card p { color: #62706f; font-family: Arial, sans-serif; line-height: 1.5; }
+    .latest { margin-top: 34px; }
+    .section-title { display: flex; align-items: center; gap: 14px; font-family: Arial, sans-serif; text-transform: uppercase; }
+    .section-title::after { content: ""; height: 2px; flex: 1; background: var(--ink); }
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .news-card { background: white; border-bottom: 3px solid var(--ink); }
+    .news-image { height: 150px; background: linear-gradient(135deg, #b6ded8, #4e8580); }
+    .news-card:nth-child(2) .news-image { background: linear-gradient(135deg, #e0c5a4, #76858b); }
+    .news-card:nth-child(3) .news-image { background: linear-gradient(135deg, #a7b8d8, #5a7387); }
+    .news-copy { padding: 16px; }
+    footer { background: var(--ink); color: white; margin-top: 48px; padding: 28px 20px; }
+    .footer-inner { max-width: 1180px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .socials { display: flex; gap: 10px; }
+    .socials a { border: 1px solid white; padding: 9px 12px; font-family: Arial, sans-serif; font-size: 13px; border-radius: 3px; }
+    .socials a:hover { background: var(--turquoise); border-color: var(--turquoise); }
+    @media (max-width: 800px) { .lead-grid, .news-grid { grid-template-columns: 1fr; } .lead { min-height: 360px; } .footer-inner { align-items: flex-start; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">Turizm dünyasından güncel haberler • 2026</div>
+  <header class="masthead"><div class="brand">Genç Turizmciler</div></header>
+  <nav><ul>
+    <li><a href="#hakkimizda">About Us</a></li>
+    <li><a href="#son-haberler">Recent News</a></li>
+    <li><a href="#makaleler">Articles</a></li>
+    <li><a href="#girisyap">Sign in</a></li>
+    <li><a href="#yaz">Write</a></li>
+  </ul></nav>
+  <main>
+    <section class="lead-grid">
+      <article class="lead">
+        <div class="lead-copy"><span class="eyebrow">Gündem</span><h1>Turizmin Yeni Nesli Bir Araya Geliyor</h1><p>Genç profesyoneller sektörün geleceğini, sürdürülebilirlik ve yenilik ekseninde şekillendiriyor.</p></div>
+      </article>
+      <div class="side-news">
+        <article class="card"><span class="eyebrow">Sektör</span><h2>Destinasyonlarda Dijital Dönüşüm</h2><p>Akıllı seyahat deneyimleri ve yeni teknolojiler turizmi yeniden tanımlıyor.</p></article>
+        <article class="card"><span class="eyebrow">Etkinlik</span><h2>Yönetici Adayları İçin Yeni Proje</h2><p>Öğrenciler ve sektör temsilcileri iş birliği projeleriyle buluşuyor.</p></article>
+      </div>
+    </section>
+    <section class="latest" id="son-haberler">
+      <h2 class="section-title">Son Haberler</h2>
+      <div class="news-grid">
+        <article class="news-card"><div class="news-image"></div><div class="news-copy"><span class="eyebrow">Kültür</span><h3>Kültürel Miras Seyahati Yeniden Yükselişte</h3></div></article>
+        <article class="news-card"><div class="news-image"></div><div class="news-copy"><span class="eyebrow">Sürdürülebilirlik</span><h3>Sıfır Karbon Otelcilik İçin Yeni Yol Haritası</h3></div></article>
+        <article class="news-card"><div class="news-image"></div><div class="news-copy"><span class="eyebrow">Girişimcilik</span><h3>Yeni Nesil Seyahat Markaları Öne Çıkıyor</h3></div></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><strong>Genç Turizmciler</strong><div class="socials"><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn: gencturizmciler</a><a href="https://instagram.com/gencturizmciler" target="_blank" rel="noopener">Instagram</a><a href="https://twitter.com/gencturizmciler" target="_blank" rel="noopener">Twitter</a></div></div></footer>
+</body>
+</html>
