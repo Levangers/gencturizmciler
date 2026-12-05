@@ -36,19 +36,25 @@
     .news-card:nth-child(2) .news-image { background: linear-gradient(135deg, #e0c5a4, #76858b); }
     .news-card:nth-child(3) .news-image { background: linear-gradient(135deg, #a7b8d8, #5a7387); }
     .news-copy { padding: 16px; }
+    .about { margin-top: 42px; padding: 32px; background: white; border-top: 5px solid var(--turquoise); line-height: 1.75; }
+    .about h2 { margin-top: 0; font-family: Arial, sans-serif; text-transform: uppercase; }
+    .about h3 { margin: 24px 0 8px; font-family: Arial, sans-serif; }
+    .about p { margin: 0 0 14px; color: #405351; }
+    .about ul { padding-left: 22px; color: #405351; }
+    .about li { margin: 0 0 14px; }
     footer { background: var(--ink); color: white; margin-top: 48px; padding: 28px 20px; }
     .footer-inner { max-width: 1180px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .socials { display: flex; gap: 10px; }
     .socials a { border: 1px solid white; padding: 9px 12px; font-family: Arial, sans-serif; font-size: 13px; border-radius: 3px; }
     .socials a:hover { background: var(--turquoise); border-color: var(--turquoise); }
-    @media (max-width: 800px) { .lead-grid, .news-grid { grid-template-columns: 1fr; } .lead { min-height: 360px; } .footer-inner { align-items: flex-start; flex-direction: column; } }
+    @media (max-width: 800px) { .lead-grid, .news-grid { grid-template-columns: 1fr; } .lead { min-height: 360px; } .footer-inner { align-items: flex-start; flex-direction: column; } .about { padding: 22px; } }
   </style>
 </head>
 <body>
   <div class="topbar">Turizm dünyasından güncel haberler • 2026</div>
   <header class="masthead"><div class="brand">Genç Turizmciler</div></header>
   <nav><ul>
-    <li><a href="#hakkimizda">About Us</a></li>
+    <li><a href="#hakkimizda">Hakkımızda</a></li>
     <li><a href="#son-haberler">Recent News</a></li>
     <li><a href="#makaleler">Articles</a></li>
     <li><a href="#girisyap">Sign in</a></li>
@@ -71,6 +77,19 @@
         <article class="news-card"><div class="news-image"></div><div class="news-copy"><span class="eyebrow">Sürdürülebilirlik</span><h3>Sıfır Karbon Otelcilik İçin Yeni Yol Haritası</h3></div></article>
         <article class="news-card"><div class="news-image"></div><div class="news-copy"><span class="eyebrow">Girişimcilik</span><h3>Yeni Nesil Seyahat Markaları Öne Çıkıyor</h3></div></article>
       </div>
+    </section>
+    <section class="about" id="hakkimizda">
+      <h2>Hakkımızda</h2>
+      <p>Turizm dünyasını kitaplardaki teorilerden çıkarıp sahanın gerçekleriyle buluşturmak için yola çıktık. Genç Turizmciler, henüz sıralarında ter döken turizm rehberliği öğrencileri ile sektöre ilk adımlarını atmış genç profesyonelleri aynı çatı altında toplayan bağımsız bir paylaşım ve haber platformudur.</p>
+      <h3>Neden Buradayız?</h3>
+      <p>Sektöre adım atarken karşılaşılan zorluklar, sahadaki ilk deneyimler ve geleceğe dair beklentiler en doğru yine bu yolu yürüyenlerden dinlenir. Amacımız; gençlerin sektör hakkındaki özgür görüşlerini, saha tecrübelerini ve eleştirilerini görünür kılmak, aynı zamanda mesleki dayanışmayı büyütecek bir iletişim ağı kurmaktır.</p>
+      <h3>Neler Yapıyoruz?</h3>
+      <ul>
+        <li><strong>Sahanın Sesi:</strong> Öğrencilerin ve genç rehberlerin sektör analizlerine, staj ve tur deneyimlerine, mesleki öngörülerine yer veriyoruz.</li>
+        <li><strong>Güncel Haberler:</strong> Turizm mevzuatındaki değişikliklerden yeni rotalara, sürdürülebilir turizm adımlarından sektörel gelişmelere kadar yakın zamanda olup biten her şeyi yalın ve anlaşılır bir dille aktarıyoruz.</li>
+        <li><strong>Ortak Hafıza:</strong> Geleceğin turizmini şekillendirecek genç kuşakların birbirinden beslenebileceği dinamik bir bilgi havuzu oluşturuyoruz.</li>
+      </ul>
+      <p>Turizmi sadece bir meslek değil, yaşayan bir kültür ve sürekli gelişen bir yolculuk olarak gören herkesi bu hikayeye ortak olmaya bekliyoruz.</p>
     </section>
   </main>
   <footer><div class="footer-inner"><strong>Genç Turizmciler</strong><div class="socials"><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn: gencturizmciler</a><a href="https://instagram.com/gencturizmciler" target="_blank" rel="noopener">Instagram</a><a href="https://twitter.com/gencturizmciler" target="_blank" rel="noopener">Twitter</a></div></div></footer>
