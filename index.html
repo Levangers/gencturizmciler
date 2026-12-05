@@ -3,89 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Efeler Yolu: Aydın'da 500 kilometrelik yürüyüş rotası, pasaport uygulaması ve yerel kalkınma potansiyeli.">
-  <title>Efeler Yolu | Genç Turizmciler</title>
+  <meta name="description" content="Genç Turizmciler — turizm dünyasından güncel haberler, analizler ve yeni nesil bakış açısı.">
+  <title>Genç Turizmciler | Turizmin Yeni Nesli</title>
   <style>
-    :root { --navy:#102a43; --teal:#087f78; --coral:#e76f51; --cream:#f7f5ef; --white:#fff; --muted:#667780; --line:#dde4e3; --shadow:0 18px 50px rgba(16,42,67,.10); }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; font-family:Inter,"Segoe UI",Arial,sans-serif; color:var(--navy); background:var(--cream); }
-    a { color:inherit; text-decoration:none; }
-    .topbar { background:var(--navy); color:#d8e8e6; font-size:13px; }
-    .topbar-inner,.nav-inner,main,.footer-inner { max-width:1180px; margin-inline:auto; padding-inline:24px; }
-    .topbar-inner { height:38px; display:flex; align-items:center; justify-content:space-between; }
-    .topbar a { color:white; font-weight:700; }
-    header { position:sticky; top:0; z-index:20; border-bottom:1px solid var(--line); background:rgba(255,255,255,.96); transition:transform 180ms ease; }
-    .nav-inner { height:78px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { display:flex; align-items:center; gap:12px; font-family:Georgia,serif; font-size:23px; font-weight:800; }
-    .brand-mark { width:42px; height:42px; display:grid; place-items:center; border-radius:50% 50% 50% 12px; background:var(--teal); color:white; font-family:Arial,sans-serif; font-size:21px; }
-    nav ul { display:flex; align-items:center; gap:6px; margin:0; padding:0; list-style:none; }
-    nav a { display:block; padding:12px 13px; border-radius:999px; font-size:14px; font-weight:800; }
-    nav a:hover,nav a.active { background:#e8f3f1; color:var(--teal); }
-    main { padding-top:28px; padding-bottom:20px; }
-    .hero { min-height:490px; display:flex; overflow:hidden; border-radius:24px; background:var(--navy); box-shadow:var(--shadow); }
-    .lead {
-      position:relative;
-      isolation:isolate;
-      width:100%;
-      min-height:490px;
-      padding:58px;
-      display:flex;
-      flex-direction:column;
-      justify-content:flex-end;
-      color:white;
-      background:
-        linear-gradient(90deg,rgba(10,35,48,.88),rgba(16,42,67,.32)),
-        url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85") center 55%/cover no-repeat;
+    :root {
+      --navy: #102a43;
+      --teal: #087f78;
+      --coral: #e76f51;
+      --cream: #f7f5ef;
+      --muted: #667780;
+      --line: #dde4e3;
+      --shadow: 0 18px 50px rgba(16, 42, 67, .10);
     }
-    .lead::after { content:""; position:absolute; z-index:-1; width:310px; height:310px; right:7%; top:8%; border:1px solid rgba(255,255,255,.28); border-radius:50%; box-shadow:0 0 0 36px rgba(255,255,255,.05),0 0 0 72px rgba(255,255,255,.04); }
-    .eyebrow { align-self:flex-start; margin:0 0 16px; padding:7px 11px; border-radius:999px; background:var(--coral); color:white; font-size:12px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
-    .lead h1 { max-width:760px; margin:0 0 18px; font-family:Georgia,serif; font-size:clamp(46px,7vw,82px); line-height:.98; letter-spacing:-.04em; text-shadow:0 2px 18px rgba(0,0,0,.28); }
-    .lead p { max-width:720px; margin:0; color:#eff7f6; font-size:18px; line-height:1.7; text-shadow:0 2px 12px rgba(0,0,0,.35); }
-    .article { max-width:820px; margin:58px auto 72px; padding:0 24px; }
-    .article-meta { margin:0 0 24px; color:var(--muted); font-size:14px; }
-    .article h2 { margin:38px 0 14px; font-family:Georgia,serif; font-size:clamp(26px,4vw,34px); line-height:1.2; }
-    .article p { margin:0 0 20px; color:#344b5c; font-size:18px; line-height:1.85; }
-    .article-callout { margin:34px 0; padding:24px 28px; border-left:4px solid var(--teal); border-radius:0 12px 12px 0; background:#e8f3f1; color:var(--navy); font-family:Georgia,serif; font-size:22px; line-height:1.5; }
-    footer { margin-top:62px; background:var(--navy); color:white; }
-    .footer-inner { min-height:150px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
-    .footer-brand { font-family:Georgia,serif; font-size:21px; font-weight:800; }
-    .footer-links { display:flex; gap:12px; }
-    .footer-links a { padding:10px 14px; border:1px solid rgba(255,255,255,.25); border-radius:999px; font-size:13px; }
-    @media (max-width:680px) {
-      .topbar-inner { justify-content:center; } .topbar-inner span:last-child { display:none; }
-      .nav-inner { height:auto; min-height:76px; align-items:flex-start; flex-direction:column; padding-block:12px; }
-      nav { width:100%; overflow-x:auto; } nav ul { width:max-content; } nav a { padding:9px 10px; }
-      .brand { font-size:20px; } .brand-mark { width:38px; height:38px; }
-      main { padding-inline:14px; } .hero { min-height:420px; border-radius:16px; }
-      .lead { min-height:420px; padding:34px 24px; background-position:center; }
-      .lead h1 { font-size:49px; } .lead p { font-size:16px; }
-      .article { margin:42px auto 56px; padding-inline:8px; } .article p { font-size:17px; }
-      .footer-inner { align-items:flex-start; flex-direction:column; justify-content:center; padding-block:32px; } .footer-links { flex-wrap:wrap; }
-    }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } header { transition:none; } }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--navy); background: var(--cream); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .topbar { color: #d8e8e6; background: var(--navy); font-size: 13px; }
+    .topbar-inner, .nav-inner, main, .footer-inner { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+    .topbar-inner { min-height: 38px; display: flex; align-items: center; justify-content: space-between; }
+    .topbar a { color: white; font-weight: 700; }
+    header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.97); transition: transform 180ms ease; will-change: transform; }
+    .nav-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; font-family: Georgia, serif; font-size: 23px; font-weight: 800; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50% 50% 50% 12px; color: white; background: var(--teal); font-family: Arial, sans-serif; font-size: 21px; }
+    nav { min-width: 0; }
+    nav ul { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    nav a { display: block; padding: 12px 13px; border-radius: 999px; font-size: 14px; font-weight: 800; white-space: nowrap; }
+    nav a:hover, nav a.active { color: var(--teal); background: #e8f3f1; }
+    main { padding-top: 28px; padding-bottom: 20px; }
+    .hero { min-height: 510px; display: grid; grid-template-columns: 1.55fr .75fr; overflow: hidden; border-radius: 24px; background: var(--navy); box-shadow: var(--shadow); }
+    .lead { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 58px; color: white; background: linear-gradient(90deg, rgba(10,35,48,.88), rgba(16,42,67,.30)), url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85") center 55%/cover no-repeat; }
+    .lead::after { position: absolute; z-index: 0; top: -100px; right: -90px; width: 280px; height: 280px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; content: ""; pointer-events: none; }
+    .lead > * { position: relative; z-index: 1; }
+    .eyebrow { align-self: flex-start; margin: 0 0 14px; padding: 7px 11px; border-radius: 999px; color: white; background: var(--coral); font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .lead h1 { max-width: 720px; margin: 0 0 18px; font-family: Georgia, serif; font-size: clamp(42px, 6vw, 74px); line-height: .98; letter-spacing: -.04em; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+    .lead p { max-width: 620px; margin: 0 0 22px; color: #eff7f6; font-size: 17px; line-height: 1.7; }
+    .read-more { align-self: flex-start; padding: 11px 16px; border: 1px solid rgba(255,255,255,.72); border-radius: 999px; color: white; font-size: 14px; font-weight: 800; transition: background .2s ease, color .2s ease; }
+    .read-more:hover { color: var(--navy); background: white; }
+    .hero-side { display: grid; grid-template-rows: 1fr 1fr; background: white; }
+    .side-card { display: flex; flex-direction: column; justify-content: center; padding: 38px 34px; border-bottom: 1px solid var(--line); }
+    .side-card:last-child { border-bottom: 0; }
+    .side-card .eyebrow { margin-bottom: 12px; color: var(--teal); background: #e8f3f1; }
+    .side-card h2 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 27px; line-height: 1.15; }
+    .side-card p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 58px 0 20px; }
+    .section-head h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(32px, 4vw, 46px); letter-spacing: -.03em; }
+    .section-head a { color: var(--teal); font-size: 14px; font-weight: 900; white-space: nowrap; }
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .news-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: white; transition: transform .25s ease, box-shadow .25s ease; }
+    .news-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .news-image { height: 190px; background: linear-gradient(135deg, #b9ded8, #39766f); }
+    .news-image.efeler-image { background: linear-gradient(90deg, rgba(10,35,48,.12), rgba(10,35,48,.05)), url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80") center/cover no-repeat; }
+    .news-card:nth-child(3) .news-image { background: linear-gradient(135deg, #efd0ae, #8a9fa3); }
+    .news-card:nth-child(4) .news-image { background: linear-gradient(135deg, #b7c8e3, #64798c); }
+    .news-copy { padding: 22px; }
+    .news-copy .eyebrow { margin: 0 0 12px; color: var(--teal); background: #edf5f3; }
+    .news-copy h3 { margin: 0; font-family: Georgia, serif; font-size: 23px; line-height: 1.25; }
+    .news-meta { margin-top: 18px; color: var(--muted); font-size: 13px; }
+    footer { margin-top: 62px; color: white; background: var(--navy); }
+    .footer-inner { min-height: 150px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .footer-brand { font-family: Georgia, serif; font-size: 21px; font-weight: 800; }
+    .footer-links { display: flex; gap: 12px; }
+    .footer-links a { padding: 10px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; font-size: 13px; }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .lead { min-height: 430px; } .hero-side { grid-template-columns: 1fr 1fr; grid-template-rows: auto; } .side-card { min-height: 210px; } .news-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .topbar-inner { justify-content: center; } .topbar-inner span:last-child { display: none; } .nav-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding-block: 12px; } nav { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; } nav ul { width: max-content; } nav a { padding: 9px 10px; } .brand { font-size: 20px; } .brand-mark { width: 38px; height: 38px; } main { padding-inline: 14px; } .hero { border-radius: 16px; } .lead { min-height: 390px; padding: 34px 24px; } .lead h1 { font-size: 43px; } .hero-side, .news-grid { grid-template-columns: 1fr; } .section-head { align-items: flex-start; flex-direction: column; margin-top: 42px; } .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 32px; } .footer-links { flex-wrap: wrap; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } header, .news-card { transition: none; } }
   </style>
 </head>
 <body>
   <div class="topbar"><div class="topbar-inner"><span>Turizm dünyasından güncel haberler</span><span><a href="hakkimizda.html">Hakkımızda</a> &nbsp;•&nbsp; 2026</span></div></div>
-  <header><div class="nav-inner"><a class="brand" href="index.html"><span class="brand-mark">GT</span><span>Genç Turizmciler</span></a><nav aria-label="Ana menü"><ul><li><a class="active" href="index.html">Ana Sayfa</a></li><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="#haber">Haber</a></li></ul></nav></div></header>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">GT</span><span>Genç Turizmciler</span></a>
+      <nav aria-label="Ana menü"><ul><li><a class="active" href="index.html">Ana Sayfa</a></li><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="#son-haberler">Haberler</a></li><li><a href="#makaleler">Makaleler</a></li></ul></nav>
+    </div>
+  </header>
   <main>
-    <section class="hero" aria-label="Öne çıkan haber: Efeler Yolu"><article class="lead"><span class="eyebrow">Doğa ve Kültür Turizmi</span><h1>Efeler Yolu: 500 Kilometrelik Keşif Rotası</h1><p>Aydın'ın köylerini, doğasını ve kültürel mirasını bir araya getiren yürüyüş rotası; pasaport uygulamasıyla yürüyüşçüleri yerel yaşamla buluşturuyor.</p></article></section>
-    <article class="article" id="haber">
-      <p class="article-meta">Doğa ve Kültür Turizmi · Efeler Yolu</p>
-      <p>Aydın Efeler Yolu, 2023 yılında Green Destinations tarafından Top 100 Stories ödülüne layık görülen bir yürüyüş rotasıdır. Alışılagelmiş yürüyüş rotalarından farklı olarak 500 kilometre boyunca uzanan parkur, 27 ana ve bir alternatif rotadan oluşur ve çeşitli yenilikçi uygulamalara ev sahipliği yapar.</p>
-      <h2>Pasaportla etap etap keşif</h2>
-      <p>Bu uygulamaların en popülerlerinden biri pasaport uygulamasıdır. Uygun bir ücret karşılığında edinilen rotaya özel pasaport, her etabın sonunda “Efeler Yolu Dostu Esnaf” noktalarında damgalatılabilir. 500 kilometrelik rotanın tamamını yürüyen ve bunu çevrim içi uygulamalarla belgeleyen yürüyüşçüler, yolculuklarının sonunda pasaportlarına altın damga da ekletebilir.</p>
-      <p>Her etap ortalama 6–12 kilometre uzunluğundadır ve etapların sonu bir köye ulaşır. Bu köylerdeki “Efeler Yolu Dostu Esnaf”, köye özel tasarlanmış mühürlerle pasaportları damgalar.</p>
-      <h2>Doğadan yerel kalkınmaya</h2>
-      <p>Efeler Yolu, yalnızca bir yürüyüş parkuru olarak ele alındığında bile kapsamlı bir planlamaya sahiptir. Özgür Özkaya ve ekibinin hafta sonu yürüyüşleriyle keşfettiği rota, daha sonra Avrupa standartlarına uygun işaretlemelerle uluslararası ölçekte bir yürüyüş rotası hâline getirilmiştir.</p>
-      <div class="article-callout">Yürüyüşçüler ile yerel halkı buluşturan rota, üzerinden geçtiği bölgelerin yerel kalkınması için de önemli bir fırsat sunuyor.</div>
-      <p>Geçmişte pansiyonculuğa yönelik eğitimler verilmiş olsa da bu uygulamalar henüz yaygınlaşamamıştır. Türkiye'nin yüksek potansiyel taşıyan yürüyüş rotalarından Efeler Yolu; yeni uygulamalar, araştırmalar ve yerel konaklama olanaklarıyla desteklenmeyi bekliyor.</p>
-    </article>
+    <section class="hero" aria-label="Öne çıkan haber: Efeler Yolu">
+      <article class="lead">
+        <span class="eyebrow">Doğa ve Kültür Turizmi</span>
+        <h1>Efeler Yolu: 500 Kilometrelik Keşif Rotası</h1>
+        <p>Aydın'ın köylerini, doğasını ve kültürel mirasını bir araya getiren yürüyüş rotasını keşfedin.</p>
+        <a class="read-more" href="efeler-yolu.html">Haberin devamını oku →</a>
+      </article>
+      <div class="hero-side">
+        <article class="side-card"><span class="eyebrow">Sektör</span><h2>Destinasyonlarda Dijital Dönüşüm</h2><p>Akıllı seyahat deneyimleri ve yeni teknolojiler turizmi yeniden tanımlıyor.</p></article>
+        <article class="side-card"><span class="eyebrow">Etkinlik</span><h2>Yönetici Adayları İçin Yeni Proje</h2><p>Öğrenciler ve sektör temsilcileri iş birliği projeleriyle buluşuyor.</p></article>
+      </div>
+    </section>
+    <section class="latest" id="son-haberler">
+      <div class="section-head"><h2>Son Haberler</h2><a href="#son-haberler">Tüm haberler →</a></div>
+      <div class="news-grid">
+        <a class="news-card" href="efeler-yolu.html"><div class="news-image efeler-image" role="img" aria-label="Doğa içinde yürüyüş patikası"></div><div class="news-copy"><span class="eyebrow">Doğa ve Kültür Turizmi</span><h3>Efeler Yolu: 500 Kilometrelik Keşif Rotası</h3><div class="news-meta">5 dk okuma · Öne çıkan</div></div></a>
+        <article class="news-card"><div class="news-image" aria-hidden="true"></div><div class="news-copy"><span class="eyebrow">Kültür</span><h3>Kültürel Miras Seyahati Yeniden Yükselişte</h3><div class="news-meta">5 dk okuma · Bugün</div></div></article>
+        <article class="news-card"><div class="news-image" aria-hidden="true"></div><div class="news-copy"><span class="eyebrow">Sürdürülebilirlik</span><h3>Sıfır Karbon Otelcilik İçin Yeni Yol Haritası</h3><div class="news-meta">4 dk okuma · Bugün</div></div></article>
+        <article class="news-card" id="makaleler"><div class="news-image" aria-hidden="true"></div><div class="news-copy"><span class="eyebrow">Girişimcilik</span><h3>Yeni Nesil Seyahat Markaları Öne Çıkıyor</h3><div class="news-meta">6 dk okuma · Dün</div></div></article>
+      </div>
+    </section>
   </main>
   <footer><div class="footer-inner"><div><div class="footer-brand">Genç Turizmciler</div><p>Turizmin geleceğini birlikte konuşuyoruz.</p></div><div class="footer-links"><a href="hakkimizda.html">Hakkımızda</a><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></footer>
   <script>
-    (() => { const header=document.querySelector("header"); if(!header)return; let previousY=window.scrollY; const threshold=4; window.addEventListener("scroll",()=>{ const currentY=Math.max(0,window.scrollY); if(currentY<=10||currentY<previousY-threshold){header.style.transform="translateY(0)";}else if(currentY>previousY+threshold){header.style.transform="translateY(-100%)";} previousY=currentY;},{passive:true}); })();
+    (() => {
+      const header = document.querySelector("header");
+      if (!header) return;
+      let previousY = window.scrollY;
+      window.addEventListener("scroll", () => {
+        const currentY = Math.max(0, window.scrollY);
+        if (currentY <= 10 || currentY < previousY - 4) header.style.transform = "translateY(0)";
+        else if (currentY > previousY + 4) header.style.transform = "translateY(-100%)";
+        previousY = currentY;
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
