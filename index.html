@@ -100,6 +100,27 @@
     }
   </style>
 </head>
+  <script>
+  (() => {
+    const header = document.querySelector('header');
+    if (!header) return;
+
+    let previousY = window.scrollY;
+    header.style.transition = 'transform 180ms ease';
+
+    window.addEventListener('scroll', () => {
+      const currentY = Math.max(0, window.scrollY);
+
+      if (currentY <= 10 || currentY < previousY - 4) {
+        header.style.transform = 'translateY(0)';
+      } else if (currentY > previousY + 4) {
+        header.style.transform = 'translateY(-100%)';
+      }
+
+      previousY = currentY;
+    }, { passive: true });
+  })();
+</script>
 <body>
   <div class="topbar">
     <div class="topbar-inner"><span>Turizm dünyasından güncel haberler</span><span><a href="hakkimizda.html">Hakkımızda</a> &nbsp;•&nbsp; 2026</span></div>
