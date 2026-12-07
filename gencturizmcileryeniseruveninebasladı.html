@@ -3,100 +3,151 @@
 <head>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Haberler | Genç Turizmciler</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="6 Aralık 2026 tarihi itibarıyla Genç Turizmciler faaliyete başlamıştır.">
+  <title>Genç Turizmciler Serüvenine Başladı | Genç Turizmciler</title>
   <style>
-    :root {
-      --navy: #102a43;
-      --teal: #087f78;
-      --cream: #f7f5ef;
-      --muted: #667780;
-      --line: #dde4e3;
-      --shadow: 0 18px 50px rgba(16,42,67,.10);
+    :root{
+      --navy:#102a43;
+      --teal:#087f78;
+      --coral:#e76f51;
+      --cream:#f7f5ef;
+      --white:#ffffff;
+      --muted:#667780;
+      --line:#dde4e3;
+      --shadow:0 18px 50px rgba(16,42,67,.10);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--navy);
-      background: var(--cream);
-      font-family: Garamond, "Times New Roman", serif;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--navy);
+      background:var(--cream);
+      font-family:Garamond,"Times New Roman",serif;
     }
-    a { text-decoration: none; color: inherit; }
-    .topbar { background: var(--navy); color: #d8e8e6; }
-    .topbar-inner, .nav-inner, main, .footer-inner {
-      max-width: 1180px;
-      margin: auto;
-      padding-inline: 24px;
+    a{color:inherit;text-decoration:none}
+
+    /* Üst Bilgi Çubuğu */
+    .topbar{color:#d8e8e6;background:var(--navy);font-size:13px}
+    .topbar-inner,.nav-inner,main,.footer-inner{width:100%;max-width:1180px;margin-inline:auto;padding-inline:24px}
+    .topbar-inner{min-height:38px;display:flex;align-items:center;justify-content:space-between}
+    .topbar a{color:white;font-weight:700}
+
+    /* Header & Standart Dropdown Menü */
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      border-bottom:1px solid var(--line);
+      background:rgba(255,255,255,.97);
+      transition:transform 420ms cubic-bezier(.4,0,.2,1);
+      will-change:transform;
     }
-    .topbar-inner {
-      height: 38px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    header.nav-hidden{transform:translateY(-110%)}
+    .nav-inner{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Georgia,serif;font-size:16px;font-weight:800}
+    .brand-logo{width:52px;height:48px;object-fit:contain}
+    nav>ul{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none}
+    nav a{display:block;padding:12px 13px;border-radius:999px;font-size:14px;font-weight:800;white-space:nowrap}
+    nav a:hover,nav a.active{color:var(--teal);background:#e8f3f1}
+    .nav-dropdown{position:relative}
+    .dropdown-menu{
+      display:none;
+      position:absolute;
+      top:100%;
+      left:0;
+      z-index:60;
+      min-width:210px;
+      margin:0;
+      padding:6px;
+      list-style:none;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:white;
+      box-shadow:var(--shadow);
     }
-    .topbar a { color: white; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      border-bottom: 1px solid var(--line);
-      background: rgba(255,255,255,.97);
-      transition: transform 420ms cubic-bezier(.4,0,.2,1);
+    .nav-dropdown:hover>.dropdown-menu,.nav-dropdown:focus-within>.dropdown-menu{display:block}
+    .dropdown-menu li+li{margin-top:2px}
+    .dropdown-menu a{padding:9px 12px;border-radius:8px;white-space:nowrap}
+    .dropdown-menu a:hover{color:var(--teal);background:#e8f3f1}
+
+    /* Okuma İlerleme Çubuğu ve Yüzdelik Rozeti */
+    .reading-progress-bar{
+      position:fixed;
+      top:0;
+      left:0;
+      width:0%;
+      height:4px;
+      background:linear-gradient(90deg,var(--teal),#18a6a0);
+      z-index:100;
+      transition:width 80ms linear;
     }
-    header.nav-hidden { transform: translateY(-110%); }
-    .nav-inner {
-      height: 88px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .reading-percent-pill{
+      position:fixed;
+      right:24px;
+      bottom:24px;
+      z-index:90;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 16px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.96);
+      color:var(--navy);
+      font-size:14px;
+      font-weight:800;
+      box-shadow:0 10px 28px rgba(16,42,67,.12);
+      backdrop-filter:blur(6px);
     }
-    .brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-weight: 800;
+    .reading-percent-pill span{color:var(--teal)}
+
+    /* Makale Düzeni */
+    main{padding-top:40px;padding-bottom:64px}
+    .article-wrap{
+      max-width:860px;
+      margin-inline:auto;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:var(--white);
+      box-shadow:var(--shadow);
     }
-    .brand-logo { width: 52px; height: 48px; }
-    nav > ul {
-      display: flex;
-      gap: 6px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    .article-header{
+      padding:48px 56px 28px;
     }
-    nav a {
-      display: block;
-      padding: 12px 13px;
-      border-radius: 999px;
-      font-weight: 800;
+    .eyebrow{
+      display:inline-block;
+      margin:0 0 14px;
+      padding:7px 12px;
+      border-radius:999px;
+      background:#18a6a0;
+      color:white;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.06em;
+      text-transform:uppercase;
     }
-    nav a:hover, nav a.active {
-      color: var(--teal);
-      background: #e8f3f1;
+    .article-header h1{
+      margin:0;
+      font-family:Georgia,serif;
+      font-size:clamp(34px,5vw,52px);
+      line-height:1.08;
+      letter-spacing:-.03em;
     }
-    .nav-dropdown { position: relative; }
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      min-width: 210px;
-      margin: 0;
-      padding: 6px;
-      list-style: none;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: white;
-      box-shadow: var(--shadow);
-      z-index: 60;
+    .article-cover{
+      width:100%;
+      height:360px;
+      background:#ffffff;
+      border-block:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
     }
-    .nav-dropdown:hover > .dropdown-menu,
-    .nav-dropdown:focus-within > .dropdown-menu { display: block; }
-    .dropdown-menu li + li { margin-top: 2px; }
-    .dropdown-menu a { padding: 9px 12px; border-radius: 8px; white-space: nowrap; }
-    .dropdown-menu a:hover { color: var(--teal); background: #e8f3f1; }
-    main { min-height: 55vh; padding: 28px 24px; }
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+    .article-cover img{
+      max-width:100%;
+      max-height:100%;
+      object-fit:contain;
+    }
+    .article-
