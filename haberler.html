@@ -1,18 +1,212 @@
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    // Haber kartlarını kapsayan yaygın seçiciler (sayfandaki yapıya göre uyarlanabilir)
-    const cards = document.querySelectorAll(
-      ".news-card, .haber-card, .post, article, .card"
-    );
-
-    cards.forEach((card) => {
-      const text = card.textContent.toLowerCase();
-      const isEfelerYolu = text.includes("efeler yolu");
-
-      if (!isEfelerYolu) {
-        const imgs = card.querySelectorAll("img");
-        imgs.forEach((img) => img.remove());
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Haberler | Genç Turizmciler</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --teal: #087f78;
+      --cream: #f7f5ef;
+      --muted: #667780;
+      --line: #dde4e3;
+      --shadow: 0 18px 50px rgba(16,42,67,.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--navy);
+      background: var(--cream);
+      font-family: Garamond, "Times New Roman", serif;
+    }
+    a { text-decoration: none; color: inherit; }
+    .topbar { background: var(--navy); color: #d8e8e6; }
+    .topbar-inner, .nav-inner, main, .footer-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding-inline: 24px;
+    }
+    .topbar-inner {
+      height: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a { color: white; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.97);
+      transition: transform 420ms cubic-bezier(.4,0,.2,1);
+    }
+    header.nav-hidden { transform: translateY(-110%); }
+    .nav-inner {
+      height: 88px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-weight: 800;
+    }
+    .brand-logo { width: 52px; height: 48px; }
+    nav > ul {
+      display: flex;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    nav a {
+      display: block;
+      padding: 12px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    nav a:hover, nav a.active {
+      color: var(--teal);
+      background: #e8f3f1;
+    }
+    .nav-dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 150px;
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+    }
+    .nav-dropdown:hover > .dropdown-menu,
+    .nav-dropdown:focus-within > .dropdown-menu { display: block; }
+    .dropdown-menu a { padding: 9px 10px; white-space: normal; }
+    .dropdown-menu a:hover { color: var(--teal); background: #e8f3f1; }
+    main { min-height: 55vh; padding: 28px 24px; }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .news-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      overflow: hidden;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .news-image {
+      height: 190px;
+      background: linear-gradient(90deg, rgba(16,42,67,.55), rgba(16,42,67,.12)),
+                  url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85") center/cover;
+    }
+    .news-copy { padding: 22px; }
+    .news-copy h3 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 23px;
+      line-height: 1.3;
+    }
+    footer { background: var(--navy); color: white; }
+    .footer-inner {
+      min-height: 150px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .nav-inner {
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: 10px;
       }
-    });
-  });
-</script>
+      .news-grid { grid-template-columns: 1fr; }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Turizm dünyasından güncel haberler</span>
+      <a href="hakkimizda.html">Hakkımızda</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="logo.svg" alt="Genç Turizmciler">
+        <span>Genç Turizmciler</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li class="nav-dropdown">
+            <a href="hakkimizda.html">Hakkımızda</a>
+            <ul class="dropdown-menu">
+              <li><a href="hakkimizda.html">Hakkımızda</a></li>
+              <li><a href="bolgeseltemsilcilikler.html">Bölgesel Temsilciliklerimiz</a></li>
+            </ul>
+          </li>
+          <li><a class="active" href="haberler.html">Haberler</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Haberler</h1>
+    <div class="news-grid">
+      <a class="news-card" href="efeler-yolu.html">
+        <div class="news-image"></div>
+        <div class="news-copy">
+          <h3>Efeler Yolu: 500 Kilometrelik Keşif Rotası</h3>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>Genç Turizmciler</strong>
+      <a href="hakkimizda.html">Hakkımızda</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const h = document.querySelector('header');
+      let l = scrollY, t = false;
+      addEventListener('scroll', () => {
+        if (t) return;
+        t = true;
+        requestAnimationFrame(() => {
+          const y = scrollY;
+          h.classList.toggle('nav-hidden', y > l && y > 80);
+          l = y;
+          t = false;
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
