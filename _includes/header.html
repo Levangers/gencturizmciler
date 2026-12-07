@@ -1,0 +1,29 @@
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Turizm dünyasından güncel haberler</span>
+      <span><a href="{{ '/hakkimizda.html' | relative_url }}">Hakkımızda</a> &nbsp;•&nbsp; 2026</span>
+    </div>
+  </div>
+
+  <header id="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="{{ '/index.html' | relative_url }}">
+        <img class="brand-logo" src="{{ '/logo.svg' | relative_url }}" alt="Genç Turizmciler kurbağa maskotu">
+        <span class="brand-name">Genç Turizmciler</span>
+      </a>
+
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="{{ '/index.html' | relative_url }}"{% if page.nav == 'home' %} class="active"{% endif %}>Ana Sayfa</a></li>
+          <li class="nav-dropdown">
+            <a href="{{ '/hakkimizda.html' | relative_url }}"{% if page.nav == 'about' or page.nav == 'regional' %} class="active" aria-current="page"{% endif %} aria-haspopup="true">Hakkımızda</a>
+            <ul class="dropdown-menu">
+              <li><a href="{{ '/hakkimizda.html' | relative_url }}"{% if page.nav == 'about' %} class="active" aria-current="page"{% endif %}>Hakkımızda</a></li>
+              <li><a href="{{ '/bolgeseltemsilcilikler.html' | relative_url }}"{% if page.nav == 'regional' %} class="active" aria-current="page"{% endif %}>Bölgesel Temsilciliklerimiz</a></li>
+            </ul>
+          </li>
+          <li><a href="{{ '/haberler.html' | relative_url }}"{% if page.nav == 'news' %} class="active"{% endif %}>Haberler</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
