@@ -24,6 +24,7 @@ footer{background:var(--navy);color:white}.footer-inner{min-height:150px;display
 @media(max-width:680px){.topbar-inner{justify-content:center}.topbar-inner span:last-child{display:none}.nav-inner{min-height:88px;height:auto;align-items:flex-start;flex-direction:column;padding-block:10px}nav{width:100%}nav>ul{max-width:100%;flex-wrap:wrap}.brand{align-self:center}.hero{min-height:300px;padding:30px 24px;border-radius:18px}.article{margin-top:38px;padding:0;font-size:17px}.article .lead-paragraph{font-size:18px}.article h2{font-size:28px}.sources{padding:18px}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:32px}.footer-links{flex-wrap:wrap}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header{transition:none}}
+  .bottom-meter{position:fixed;left:0;right:0;bottom:0;z-index:80;height:14px;background:rgba(16,42,67,.12);border-top:1px solid rgba(16,42,67,.16);backdrop-filter:blur(4px);pointer-events:none}.bottom-meter-fill{height:100%;width:0%;background:rgba(102,119,128,.55);transition:width 80ms linear}.bottom-meter-label{position:fixed;right:14px;bottom:16px;z-index:81;padding:1px 7px;border-radius:4px;background:rgba(102,119,128,.22);color:rgba(16,42,67,.78);font-family:Georgia,serif;font-size:10px;font-weight:700;pointer-events:none}
 </style>
 </head>
 <body>
@@ -72,7 +73,25 @@ footer{background:var(--navy);color:white}.footer-inner{min-height:150px;display
 
 
 <script>
-
+(function(){
+  const fill=document.getElementById('bottom-meter-fill');
+  const label=document.getElementById('bottom-meter-label');
+  if(!fill||!label)return;
+  function updateBottomMeter(){
+    const y=window.scrollY||window.pageYOffset||0;
+    const totalHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+    const maxScroll=totalHeight-window.innerHeight;
+    let pct=0;
+    if(maxScroll<=0||y<=1){pct=0;}
+    else if(y+window.innerHeight>=totalHeight-2){pct=100;}
+    else{pct=Math.min(99,Math.max(1,Math.round((y/maxScroll)*100)));}
+    fill.style.width=pct+'%';
+    label.textContent='%'+pct;
+  }
+  window.addEventListener('scroll',updateBottomMeter,{passive:true});
+  window.addEventListener('resize',updateBottomMeter,{passive:true});
+  updateBottomMeter();
+})();
 (function(){
 
 const header=document.getElementById('site-header');
