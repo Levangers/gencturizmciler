@@ -9,83 +9,15 @@
   <style>
     :root{--navy:#102a43;--teal:#087f78;--cream:#f7f5ef;--muted:#667780;--line:#dde4e3;--shadow:0 18px 50px rgba(16,42,67,.10)}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--navy);background:var(--cream);font-family:Garamond,"Times New Roman",serif}a{text-decoration:none;color:inherit}
+    .reading-progress-bar{position:fixed;top:0;left:0;z-index:100;width:0%;height:4px;background:linear-gradient(90deg,var(--teal),#276b3c);transition:width 80ms linear;pointer-events:none}
+    .reading-badge{position:fixed;right:24px;bottom:24px;z-index:90;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.95);color:var(--navy);font-family:Georgia,serif;font-size:13px;font-weight:800;box-shadow:var(--shadow);backdrop-filter:blur(6px);transition:opacity 240ms ease,transform 240ms ease}
+    .reading-badge-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0}
+    .reading-badge.is-done{background:var(--navy);color:white;border-color:var(--navy)}
+    .reading-badge.is-done .reading-badge-dot{background:#5fd3bc}
     .topbar{background:var(--navy);color:#d8e8e6;font-size:13px}.topbar-inner,.nav-inner,main,.footer-inner{width:100%;max-width:1180px;margin-inline:auto;padding-inline:24px}.topbar-inner{height:38px;display:flex;justify-content:space-between;align-items:center}.topbar a{color:white;font-weight:700}
     header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);transition:transform 420ms cubic-bezier(.4,0,.2,1);transform:translateY(0);will-change:transform}header.nav-hidden{transform:translateY(-110%)}.nav-inner{min-height:88px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Georgia,serif;font-size:16px;font-weight:800}.brand-logo{width:52px;height:48px;object-fit:contain}nav>ul{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none}nav a{display:block;padding:12px 13px;border-radius:999px;font-size:14px;font-weight:800;white-space:nowrap}nav a:hover,nav a.active{color:var(--teal);background:#e8f3f1}.nav-dropdown{position:relative}.dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:60;width:230px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow)}.nav-dropdown:hover>.dropdown-menu,.nav-dropdown:focus-within>.dropdown-menu{display:block}.dropdown-menu a{padding:9px 10px;border-radius:8px;white-space:normal}.dropdown-menu a:hover{color:var(--teal);background:#e8f3f1}
     main{padding:28px 24px 80px}.hero{min-height:380px;display:flex;align-items:flex-end;padding:50px;border-radius:24px;color:white;background:linear-gradient(90deg,rgba(16,42,67,.92),rgba(16,42,67,.28)),url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85") center/cover;box-shadow:var(--shadow)}.hero-content{max-width:780px}.category{display:inline-block;margin-bottom:16px;padding:7px 12px;border-radius:999px;background:#276b3c;color:white;font-size:12px;font-weight:900;text-transform:uppercase}.hero h1{margin:0;font-family:Georgia,serif;font-size:clamp(38px,6vw,64px);line-height:1.02}.byline{margin:16px 0 0;color:#e3ecef;font-size:15px;font-weight:700}.author-credits{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;color:rgba(227,236,239,.76);font-size:13px;font-weight:400}.author-credits a{color:inherit;text-decoration:underline;text-decoration-color:rgba(227,236,239,.4);text-underline-offset:2px}.author-credits a:hover,.author-credits a:focus-visible{color:white;text-decoration-color:currentColor}
     .article{max-width:820px;margin:52px auto 0;padding:0 24px;font-size:18px;line-height:1.82}.article p{margin:0 0 22px}.article h2{margin:42px 0 14px;font-family:Georgia,serif;font-size:32px;line-height:1.2}.article .lead-paragraph{font-size:20px;font-weight:600;color:#344b53}.article a.external-link{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}.sources{margin-top:42px;padding:24px;border:1px solid var(--line);border-radius:16px;background:white}.sources h2{margin:0 0 10px;font-size:22px}.sources p{margin:0}.back-link{display:inline-block;margin-top:24px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:white;font-weight:800}
     footer{background:var(--navy);color:white}.footer-inner{min-height:150px;display:flex;justify-content:space-between;align-items:center;gap:24px}.footer-brand{font-family:Georgia,serif;font-size:21px;font-weight:800}.footer-links{display:flex;gap:12px}.footer-links a{padding:10px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:13px}
-    @media(max-width:680px){.topbar-inner{justify-content:center}.topbar-inner span:last-child{display:none}.nav-inner{min-height:88px;height:auto;align-items:flex-start;flex-direction:column;padding-block:10px}nav{width:100%}nav>ul{max-width:100%;flex-wrap:wrap}.brand{align-self:center}.hero{min-height:300px;padding:30px 24px;border-radius:18px}.article{margin-top:38px;padding:0;font-size:17px}.article .lead-paragraph{font-size:18px}.article h2{font-size:28px}.sources{padding:18px}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:32px}.footer-links{flex-wrap:wrap}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header{transition:none}}
-  </style>
-</head>
-<body>
-  <div class="topbar"><div class="topbar-inner"><span>Turizm dünyasından güncel haberler</span><span><a href="hakkimizda.html">Hakkımızda</a> &nbsp;•&nbsp; 2026</span></div></div>
-  <header id="site-header">
-    <div class="nav-inner">
-      <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="Genç Turizmciler kurbağa maskotu"><span>Genç Turizmciler</span></a>
-      <nav aria-label="Ana menü"><ul><li><a href="index.html">Ana Sayfa</a></li><li class="nav-dropdown"><a href="hakkimizda.html" aria-haspopup="true">Hakkımızda</a><ul class="dropdown-menu"><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="bolgeseltemsilcilikler.html">Bölgesel Temsilciliklerimiz</a></li></ul></li><li><a class="active" href="haberler.html">Haberler</a></li></ul></nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-content"><span class="category">Doğa ve Kültür Turizmi</span><h1 id="page-title">Efeler Yolu: Ege'nin Tarihî Kültür Rotası</h1><p class="byline">Genç Turizmciler | Aralık 2026</p><div class="author-credits"><a href="https://www.linkedin.com/in/caner-işcan-43170b441?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">Yazar: Caner İşcan</a><a href="https://www.linkedin.com/in/caner-işcan-43170b441?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">Editör: Caner İşcan</a></div></div>
-    </section>
-
-    <article class="article">
-      <p class="lead-paragraph">Efeler Yolu, 2023 yılında Green Destinations'ın "Top 100 Good Practice Stories" listesinde "Culture &amp; Tradition" kategorisinde yer almış bir kültür ve yürüyüş rotasıdır. Küresel Sürdürülebilir Turizm Konseyi'nin (GSTC) akredite kuruluşu Green Destinations'a yapılan başvuru, İzmir Büyükşehir Belediyesi Turizm Dairesi tarafından gerçekleştirilmiştir.</p>
-
-      <p>Rota, 27 ana etap ve 1 alternatif hattan oluşan toplam 28 etaptan meydana gelir ve yaklaşık 500 kilometre uzunluğundadır; güncel basın haberlerinde bu rakam 513 kilometre olarak da geçmektedir. Bornova'dan başlayan rota Nif Dağı, Bozdağ ve Aydın dağlarından geçer; Birgi, Gölcük ve Şirince gibi köyleri aşarak Selçuk'taki Meryemana'da sona erer. Ana etaplar kırmızı-beyaz, alternatif hat ise kırmızı-sarı işaretlerle belirlenmiştir. Etapların uzunluğu 14 ile 24 kilometre arasında değişir ve her etap bir köyde tamamlanır. Efeler Yolu Direktörü Prof. Dr. Özgür Özkaya'ya göre rotanın tamamı 28 ile 40 gün arasında yürünerek tamamlanabilmektedir.</p>
-
-      <h2>Pasaport ve Mühür Uygulaması</h2>
-      <p>Efeler Yolu'nun kendine özgü bir pasaport ve mühür sistemi vardır. Yürüyüşçüler, rotadaki köylerde yer alan "Efeler Yolu Dostu" işletmelerden her gün sonunda pasaportlarına mühür vurdurabilir. 28 mührün tamamını toplayan ve rotayı yürüyerek tamamladığını kanıtlayanlar, Selçuk'ta pasaportlarının son sayfasında Altın Mühür ile ödüllendirilir. Özkaya, bu uygulamanın ve temel unsurlarının dünyada ilk ve tek olduğunu ifade etmektedir.</p>
-
-      <h2>Gastronomi ve Kültür</h2>
-      <p>Efeler Yolu, tarihî bir güzergâh olmasının yanı sıra zengin bir gastronomi çeşitliliğinin ortasında yer alır. Rota üzerinde düzenlenen Efeler Yolu Gastronomi Günleri'nde, Birgi'deki odun ateşinde nohut mayalı ekmek pişirilen asırlık sokak fırınları gibi yerel gelenekler tanıtılmıştır.</p>
-
-      <h2>Tarihî Dönem</h2>
-      <p>Rota, Kurtuluş Savaşı'nda efelerin kullandığı patikaları ve hazırlandıkları alanları barındırır. Efeler temasını işleyen güzergâh, efelerin izi sürülerek yapılan çalışmalar sonucunda belirlenmiştir.</p>
-
-      <h2>Kırsal Kalkınma ve Amaç</h2>
-      <p>Rota, kırsal kalkınma ile turizmin birlikte ilerleyebileceği bir zemin sunar. İzmir Büyükşehir Belediyesi'nin açıklamalarına göre rotanın, yerel halka ve özellikle kadınlara ek gelir kaynakları sağlaması beklenmektedir. Bölgede yetişen zeytin, üzüm ve pek çok ürün, gastronomi turizmi ve agroturizm için de önemli fırsatlar oluşturur.</p>
-
-      <h2>Rotanın Oluşumu</h2>
-      <p>Efeler Yolu'nun hayata geçmesinde, Efeler Yolu Direktörü Prof. Dr. Özgür Özkaya'nın da aralarında bulunduğu ekibin çalışmaları etkili olmuştur. Bugün rotanın yönetiminde ve tanıtımında İzmir Valiliği, İzmir Büyükşehir Belediyesi ve İzmir Kültür ve Turizm İl Müdürlüğü gibi kurumlar yer almaktadır. Rota ayrıca basın haberlerinde EnerjiSA Üretim'in ana sponsorluğuyla anılmaktadır. TÜRSAB Doğa ve Macera Turizmi İhtisas Başkanlığı da rotaya bir tanıtım gezisi düzenlemiştir.</p>
-
-      <h2>Yürüyüşçü Sayısı</h2>
-      <p>Habertürk'te yer alan bilgilere göre rota 2025 yılında yaklaşık 6 bin kişilik bir yürüyüşçü hareketine ev sahipliği yapmıştır. Yaklaşık 14 acente rotada tur düzenlemekte, 28 etabın tamamını bitirerek Altın Mühür almaya hak kazanan yürüyüşçü sayısı ise haberin yayımlandığı dönemde 10 olarak bildirilmektedir.</p>
-
-      <h2>Efeler Yolu Ultra Trail</h2>
-      <p>Efeler Yolu üzerinde, İzmir Valiliği koordinasyonunda Argeus Travel &amp; Events tarafından Efeler Yolu Ultra Trail düzenlenmektedir. Yarışın ilki 24-25 Mayıs 2025'te yapılmıştır. Atletizm Federasyonu ve M1G Arama Kurtarma'nın desteklediği, PT Academy ve Züber'in sponsor olduğu organizasyona, yarış öncesi açıklamalara göre 6 ülkeden 256 sporcu katılacaktı.</p>
-      <p>İkincisi 16-17 Mayıs 2026'da, İzmir Valiliği koordinasyonunda, Ödemiş Kaymakamlığı, Ödemiş Belediyesi ve Türkiye Atletizm Federasyonu'nun katkılarıyla gerçekleştirilmiştir. Başlangıç ve bitiş noktası Ödemiş'in Birgi Mahallesi olan yarışta Türkiye'nin yanı sıra Rusya, Endonezya, Kanada, KKTC, İran, Hırvatistan ve İngiltere'den toplam 264 sporcu yer almıştır. Sporcular 50K, 30K, 15K ve 5K'lık parkurlarda mücadele etmiş, dereceye girenlere ödüller Birgi'de düzenlenen törenle verilmiştir. Törende İzmir Vali Yardımcısı, Ödemiş Kaymakamı, Bayındır Kaymakamı, Ödemiş Belediye Başkan Yardımcısı ve İzmir Milli Eğitim İl Müdürü de yer almıştır.</p>
-      <p>İzmir Valisi Süleyman Elban, yarışın İzmir'in doğal güzelliklerini, tarihî değerlerini ve kültürel mirasını uluslararası platformda tanıtacak güçlü organizasyonlardan biri olduğunu ve spor turizmine katkı sağladığını belirtmiştir.</p>
-
-      <p>Efeler Yolu hakkında daha fazla bilgi için resmî internet sitesine <a class="external-link" href="https://efeleryolu.com" target="_blank" rel="noopener noreferrer">(efeleryolu.com)</a> göz atabilirsiniz.</p>
-
-      <section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">Kaynaklar</h2><p>Green Destinations, İzmir Büyükşehir Belediyesi (visitizmir.org), Habertürk, Karar, Fanatik, Hürriyet, Milliyet, Anadolu Ajansı, Posta, TÜRSAB.</p></section>
-      <a class="back-link" href="haberler.html">← Haberler</a>
-    </article>
-  </main>
-
-  <footer><div class="footer-inner"><div><div class="footer-brand">Genç Turizmciler</div><p>Turizmin geleceğini birlikte konuşuyoruz.</p></div><div class="footer-links"><a href="hakkimizda.html">Hakkımızda</a><a href="haberler.html">Haberler</a></div></div></footer>
-
-  <script>
-    (function(){
-      const header=document.getElementById('site-header');
-      if(!header)return;
-      let lastY=window.pageYOffset;
-      let framePending=false;
-      function update(){
-        const y=window.pageYOffset;
-        if(y>lastY&&y>20)header.classList.add('nav-hidden');
-        else if(y<lastY||y<=20)header.classList.remove('nav-hidden');
-        lastY=y;
-        framePending=false;
-      }
-      window.addEventListener('scroll',function(){
-        if(!framePending){framePending=true;window.requestAnimationFrame(update)}
-      },{passive:true});
-    })();
-  </script>
-</body>
-</html>
+    @media(max-width:680px){.topbar-inner{justify-content:center}.topbar-inner span:last-child{display:none}.nav-inner{min-height:88px;height:auto;align-items:flex-start;flex-direction:column;padding-block:10px}nav{width:100%}nav>ul{max-width:100%;flex-wrap:wrap}.brand{align-self:center}.hero{min-height:300px;padding:30px 24px;border-radius:18px}.article{margin-top:38px;padding:0;font-size:17px}.article .lead-paragraph{font-size:18px}.article h2{font-size:28px}.sources{padding:18px}.reading-badge{right:16px;bottom:16px;padding:8px 13px;font-size:12px}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:32px}.footer-links{flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header,.reading-progress-bar,.reading-badge{transition:none}}
