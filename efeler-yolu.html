@@ -28,23 +28,24 @@
       top: 0;
       left: 0;
       z-index: 100;
-      height: 4px;
+      height: 3px;
       width: 0%;
       background: var(--teal);
     }
     #progress-text {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
+      right: 18px;
+      bottom: 14px;
       z-index: 100;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--navy);
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(16, 42, 67, 0.92);
       color: #fff;
       font-family: Georgia, serif;
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 700;
-      box-shadow: var(--shadow);
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 18px rgba(16,42,67,.14);
     }
     .topbar {
       background: var(--navy);
@@ -237,83 +238,4 @@
     @media (max-width: 680px) {
       .topbar-inner { justify-content: center; }
       .topbar-inner span:last-child { display: none; }
-      .nav-inner { height: auto; align-items: flex-start; flex-direction: column; padding-block: 10px; }
-      .brand { align-self: center; }
-      .hero { min-height: 300px; padding: 30px 24px; border-radius: 18px; }
-      .article { margin-top: 38px; padding: 0; font-size: 17px; }
-      .article h2 { font-size: 28px; }
-      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 32px; }
-    }
-  </style>
-</head>
-<body>
-  <div id="progress-bar"></div>
-  <div id="progress-text">%0</div>
-
-  <div class="topbar">
-    <div class="topbar-inner">
-      <span>Turizm dünyasından güncel haberler</span>
-      <span><a href="hakkimizda.html">Hakkımızda</a> &nbsp;•&nbsp; 2026</span>
-    </div>
-  </div>
-
-  <header id="site-header">
-    <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img class="brand-logo" src="logo.svg" alt="Genç Turizmciler kurbağa maskotu">
-        <span>Genç Turizmciler</span>
-      </a>
-      <nav aria-label="Ana menü">
-        <ul>
-          <li><a href="index.html">Ana Sayfa</a></li>
-          <li class="nav-dropdown">
-            <a href="hakkimizda.html">Hakkımızda</a>
-            <ul class="dropdown-menu">
-              <li><a href="hakkimizda.html">Hakkımızda</a></li>
-              <li><a href="bolgeseltemsilcilikler.html">Bölgesel Temsilciliklerimiz</a></li>
-            </ul>
-          </li>
-          <li><a class="active" href="haberler.html">Haberler</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <span class="category">Doğa ve Kültür Turizmi</span>
-        <h1>Efeler Yolu: Ege'nin Tarihî Kültür Rotası</h1>
-        <p class="byline">Genç Turizmciler | Aralık 2026</p>
-        <div class="author-credits">
-          <a href="https://www.linkedin.com/in/caner-işcan-43170b441?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">Yazar: Caner İşcan</a>
-          <a href="https://www.linkedin.com/in/caner-işcan-43170b441?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">Editör: Caner İşcan</a>
-        </div>
-      </div>
-    </section>
-
-    <article class="article">
-      <p class="lead-paragraph">Efeler Yolu, 2023 yılında Green Destinations'ın "Top 100 Good Practice Stories" listesinde "Culture &amp; Tradition" kategorisinde yer almış bir kültür ve yürüyüş rotasıdır. Küresel Sürdürülebilir Turizm Konseyi'nin (GSTC) akredite kuruluşu Green Destinations'a yapılan başvuru, İzmir Büyükşehir Belediyesi Turizm Dairesi tarafından gerçekleştirilmiştir.</p>
-
-      <p>Rota, 27 ana etap ve 1 alternatif hattan oluşan toplam 28 etaptan meydana gelir ve yaklaşık 500 kilometre uzunluğundadır; güncel basın haberlerinde bu rakam 513 kilometre olarak da geçmektedir. Bornova'dan başlayan rota Nif Dağı, Bozdağ ve Aydın dağlarından geçer; Birgi, Gölcük ve Şirince gibi köyleri aşarak Selçuk'taki Meryemana'da sona erer. Ana etaplar kırmızı-beyaz, alternatif hat ise kırmızı-sarı işaretlerle belirlenmiştir. Etapların uzunluğu 14 ile 24 kilometre arasında değişir ve her etap bir köyde tamamlanır. Efeler Yolu Direktörü Prof. Dr. Özgür Özkaya'ya göre rotanın tamamı 28 ile 40 gün arasında yürünerek tamamlanabilmektedir.</p>
-
-      <h2>Pasaport ve Mühür Uygulaması</h2>
-      <p>Efeler Yolu'nun kendine özgü bir pasaport ve mühür sistemi vardır. Yürüyüşçüler, rotadaki köylerde yer alan "Efeler Yolu Dostu" işletmelerden her gün sonunda pasaportlarına mühür vurdurabilir. 28 mührün tamamını toplayan ve rotayı yürüyerek tamamladığını kanıtlayanlar, Selçuk'ta pasaportlarının son sayfasında Altın Mühür ile ödüllendirilir. Özkaya, bu uygulamanın ve temel unsurlarının dünyada ilk ve tek olduğunu ifade etmektedir.</p>
-
-      <h2>Gastronomi ve Kültür</h2>
-      <p>Efeler Yolu, tarihî bir güzergâh olmasının yanı sıra zengin bir gastronomi çeşitliliğinin ortasında yer alır. Rota üzerinde düzenlenen Efeler Yolu Gastronomi Günleri'nde, Birgi'deki odun ateşinde nohut mayalı ekmek pişirilen asırlık sokak fırınları gibi yerel gelenekler tanıtılmıştır.</p>
-
-      <h2>Tarihî Dönem</h2>
-      <p>Rota, Kurtuluş Savaşı'nda efelerin kullandığı patikaları ve hazırlandıkları alanları barındırır. Efeler temasını işleyen güzergâh, efelerin izi sürülerek yapılan çalışmalar sonucunda belirlenmiştir.</p>
-
-      <h2>Kırsal Kalkınma ve Amaç</h2>
-      <p>Rota, kırsal kalkınma ile turizmin birlikte ilerleyebileceği bir zemin sunar. İzmir Büyükşehir Belediyesi'nin açıklamalarına göre rotanın, yerel halka ve özellikle kadınlara ek gelir kaynakları sağlaması beklenmektedir. Bölgede yetişen zeytin, üzüm ve pek çok ürün, gastronomi turizmi ve agroturizm için de önemli fırsatlar oluşturur.</p>
-
-      <h2>Rotanın Oluşumu</h2>
-      <p>Efeler Yolu'nun hayata geçmesinde, Efeler Yolu Direktörü Prof. Dr. Özgür Özkaya'nın da aralarında bulunduğu ekibin çalışmaları etkili olmuştur. Bugün rotanın yönetiminde ve tanıtımında İzmir Valiliği, İzmir Büyükşehir Belediyesi ve İzmir Kültür ve Turizm İl Müdürlüğü gibi kurumlar yer almaktadır. Rota ayrıca basın haberlerinde EnerjiSA Üretim'in ana sponsorluğuyla anılmaktadır. TÜRSAB Doğa ve Macera Turizmi İhtisas Başkanlığı da rotaya bir tanıtım gezisi düzenlemiştir.</p>
-
-      <h2>Yürüyüşçü Sayısı</h2>
-      <p>Habertürk'te yer alan bilgilere göre rota 2025 yılında yaklaşık 6 bin kişilik bir yürüyüşçü hareketine ev sahipliği yapmıştır. Yaklaşık 14 acente rotada tur düzenlemekte, 28 etabın tamamını bitirerek Altın Mühür almaya hak kazanan yürüyüşçü sayısı ise haberin yayımlandığı dönemde 10 olarak bildirilmektedir.</p>
-
-      <h2>Efeler Yolu Ultra Trail</h2>
-      <p>Efeler Yolu üzerinde, İzmir Valiliği koordinasyonunda Argeus Travel &amp
+      .nav-
