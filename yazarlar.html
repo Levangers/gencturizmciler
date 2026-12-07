@@ -1,4 +1,26 @@
-_SABLON-BOLGESEL.html
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'tr' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ page.description | default: 'Genç Turizmciler — turizm dünyasından güncel haberler, analizler ve yeni nesil bakış açısı.' }}">
+  <title>{{ page.title | default: 'Genç Turizmciler' }} | Genç Turizmciler</title>
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {% if page.extra_css %}<link rel="stylesheet" href="{{ page.extra_css | relative_url }}">{% endif %}
+</head>
+<body>
+  {% include header.html %}
+
+  <main>
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+
+  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+  {% if page.extra_js %}<script src="{{ page.extra_js | relative_url }}" defer></script>{% endif %}
+</body>
+</html>
 <style>
   .authors-wrap{padding-block:12px 24px}
   .authors-lead{margin:0 0 26px;max-width:740px;font-size:18px;line-height:1.65;color:#344b53}
