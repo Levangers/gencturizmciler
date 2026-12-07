@@ -1,1 +1,45 @@
 _SABLON-BOLGESEL.html
+<style>
+  .authors-wrap{padding-block:12px 24px}
+  .authors-lead{margin:0 0 26px;max-width:740px;font-size:18px;line-height:1.65;color:#344b53}
+  .authors-table-card{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+  table.authors-table{width:100%;border-collapse:collapse;text-align:left;font-size:17px}
+  .authors-table th,.authors-table td{padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .authors-table thead th{background:#eef4f3;font-family:Georgia,serif;font-size:15px;font-weight:800;color:var(--navy)}
+  .authors-table tbody tr:last-child td{border-bottom:none}
+  .authors-table tbody tr:hover{background:#fbfaf6}
+  .article-link{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .article-link:hover{color:var(--navy)}
+  .article-pending{color:var(--muted);font-style:italic}
+  .count-col{font-weight:800;font-family:Georgia,serif}
+  @media(max-width:680px){
+    .authors-table th,.authors-table td{padding:13px 14px;font-size:15px}
+  }
+</style>
+
+<section class="authors-wrap" aria-labelledby="authors-heading">
+  <h1 id="authors-heading">Yazarlarımız</h1>
+  <p class="authors-lead">Bize katkıda bulunmuş yazar ve editörlerimize çok teşekkür eder ve başarılarının devamını dileriz.</p>
+
+  <div class="authors-table-card">
+    <table class="authors-table">
+      <thead>
+        <tr>
+          <th>İsim</th>
+          <th>Katkıda Bulunduğu Başlıca Yazılar</th>
+          <th>Yayın Sayısı</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Caner İşcan</strong></td>
+          <td>
+            <a class="article-link" href="efeler-yolu.html">Efeler Yolu</a>,
+            <span class="article-pending" title="Bu yazı henüz yayında değil">Genç Turizmciler Ağı kuruluşu</span>
+          </td>
+          <td class="count-col">15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
