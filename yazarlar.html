@@ -22,13 +22,11 @@
     body{margin:0;color:var(--navy);background:var(--cream)}
     a{color:inherit;text-decoration:none}
 
-    /* Üst Bilgi Çubuğu */
     .topbar{background:var(--navy);color:#d8e8e6;font-size:13px}
     .topbar-inner,.nav-inner,main,.footer-inner{max-width:1180px;margin-inline:auto;padding-inline:24px}
     .topbar-inner{min-height:38px;display:flex;align-items:center;justify-content:space-between}
     .topbar a{color:white;font-weight:700}
 
-    /* Header & Menü */
     header{background:rgba(255,255,255,.97);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);transition:transform 180ms ease;will-change:transform}
     .nav-inner{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex-shrink:0;font-family:Georgia,serif;font-size:16px;font-weight:800;line-height:1.2}
@@ -39,7 +37,6 @@
     nav a{display:block;padding:12px 15px;border-radius:999px;font-size:15px;font-weight:800;white-space:nowrap}
     nav a:hover,nav a.active{background:#e8f3f1;color:var(--teal)}
 
-    /* Ana İçerik Kartı (Ekran görüntüsündeki şablonla aynı) */
     main{padding-top:42px;padding-bottom:40px}
     .page-card{
       max-width:860px;
@@ -65,7 +62,6 @@
       line-height:1.7;
     }
 
-    /* Yazarlar Tablosu */
     .table-wrap{
       width:100%;
       overflow-x:auto;
@@ -130,9 +126,117 @@
       font-size:16px;
     }
 
-    /* Footer */
     footer{margin-top:62px;background:var(--navy);color:white}
     .footer-inner{min-height:150px;display:flex;align-items:center;justify-content:space-between;gap:28px}
     .footer-brand{font-family:Georgia,serif;font-size:21px;font-weight:800}
     .footer-links{display:flex;flex-wrap:wrap;gap:12px}
-    .footer-links a{padding:10px 14px;border:1px solid rgba(255,255,255,.25);border-radius:9
+    .footer-links a{padding:10px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:13px}
+
+    @media(max-width:720px){
+      .topbar-inner{justify-content:center}
+      .topbar-inner span:last-child{display:none}
+      .nav-inner{align-items:flex-start;flex-direction:column;gap:8px;padding-block:10px}
+      nav{width:100%;overflow-x:auto}
+      nav ul{width:max-content}
+      nav a{padding:9px 12px;font-size:14px}
+      .brand{align-self:center;font-size:15px}
+      .brand-logo{width:46px;height:42px}
+      main{padding-inline:14px;padding-top:24px}
+      .page-card{padding:32px 22px;border-radius:18px}
+      th, td{padding:14px 14px;font-size:15px}
+      .footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:32px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      header{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Turizm dünyasından güncel haberler</span>
+      <span><a href="hakkimizda.html">Hakkımızda</a> &nbsp;•&nbsp; 2026</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="logo.svg" alt="Genç Turizmciler kurbağa maskotu">
+        <span class="brand-name">Genç Turizmciler</span>
+      </a>
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="haberler.html">Haberler</a></li>
+          <li><a class="active" href="yazarlar.html">Yazarlarımız</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-card" aria-label="Yazarlarımız">
+      <h1>Yazarlarımız</h1>
+      <p class="page-intro">
+        Genç Turizmciler bünyesinde saha deneyimlerini, rota incelemelerini ve sektörel analizlerini okurlarla buluşturan yazar kadromuz.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Yazar İsmi Soyismi</th>
+              <th>Katkıda Bulunduğu Başlıca Yazılar</th>
+              <th class="col-count">Yayın Sayısı</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="author-name">Caner İŞCAN</td>
+              <td class="article-links">
+                <a href="efeler-yolu.html">Efeler Yolu</a>, Genç Turizmciler Serüvenine Başladı
+              </td>
+              <td class="col-count"><span class="count-badge">15</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Genç Turizmciler</div>
+        <p>Turizmin geleceğini birlikte konuşuyoruz.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="haberler.html">Haberler</a>
+        <a href="yazarlar.html">Yazarlarımız</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.querySelector("header");
+      if (!header) return;
+      let previousY = window.scrollY;
+      window.addEventListener("scroll", () => {
+        const currentY = Math.max(0, window.scrollY);
+        if (currentY <= 10 || currentY < previousY - 4) {
+          header.style.transform = "translateY(0)";
+        } else if (currentY > previousY + 4) {
+          header.style.transform = "translateY(-100%)";
+        }
+        previousY = currentY;
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
