@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">Genç Turizmciler kurbağa seyahat logosu</title>
+  <desc id="desc">Gülümseyen yeşil kurbağa maskotu; yanında pusula, uçak ve kesik çizgili seyahat rotası.</desc>
+  <defs>
+    <linearGradient id="frog" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75d65b"/><stop offset="1" stop-color="#38a83f"/></linearGradient>
+    <linearGradient id="cheek" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9a9a"/><stop offset="1" stop-color="#ed6d7d"/></linearGradient>
+    <linearGradient id="compass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#f9a43b"/></linearGradient>
+  </defs>
+  <!-- dotted travel path and airplane, kept inside the viewBox -->
+  <path d="M132 475C154 350 235 321 313 330M707 442C822 408 838 283 882 184" fill="none" stroke="#c5d5c8" stroke-width="12" stroke-linecap="round" stroke-dasharray="3 27"/>
+  <path d="m843 178 55 6 36-42q9-9 16-3 5 5 0 15l-27 47 30 48q5 9-1 14-7 5-15-4l-38-37-22 8-11 30-12-3 4-36-30-13 3-12 34 3 19-25-40-8q-10-2-8-9 2-7 7-7Z" fill="#c5d5c8"/>
+  <!-- ruffled travel-cloak hem -->
+  <path d="M276 491 201 548q-25 18-3 39l52 24q16 8 31 0l38-19q15-8 29 3l34 29q19 15 39 2l30-23q16-12 33-1l38 29q19 14 38-1l28-23q16-14 34-3l35 23q18 12 35-2l28-26q14-13 31-4l37 17q20 9 34-8l21-26q14-17 33-8l31 12q23 9 34-13l18-37-77-67" fill="url(#frog)" stroke="#063b3d" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M248 533q44 5 76 41m116-12-20 45m99-43 20 53m99-64 32 45m96-84 28 25" fill="none" stroke="#278e3e" stroke-width="13" stroke-linecap="round" opacity=".55"/>
+  <!-- frog head and body -->
+  <path d="M233 475c8-133 42-221 133-264 47-22 96-29 142-29s95 7 142 29c91 43 125 131 133 264-4 58-43 91-107 108-48 13-108 18-168 18s-120-5-168-18c-64-17-103-50-107-108Z" fill="url(#frog)" stroke="#063b3d" stroke-width="19" stroke-linejoin="round"/>
+  <path d="M265 464c16-108 43-174 107-210m-88 227c13 28 31 45 63 58m362-12c32-13 50-30 63-58" fill="none" stroke="#9be56e" stroke-width="14" stroke-linecap="round" opacity=".66"/>
+  <!-- raised eyes -->
+  <path d="M321 188c-39-15-59-46-53-81 5-29 27-44 54-41 34 4 52 32 49 76m256 46c39-15 59-46 53-81-5-29-27-44-54-41-34 4-52 32-49 76" fill="url(#frog)" stroke="#063b3d" stroke-width="17" stroke-linejoin="round"/>
+  <circle cx="322" cy="112" r="53" fill="#50b947" stroke="#063b3d" stroke-width="12"/><circle cx="322" cy="112" r="38" fill="#fff"/><circle cx="322" cy="112" r="25" fill="#07383d"/><circle cx="331" cy="101" r="9" fill="#fff"/>
+  <circle cx="678" cy="112" r="53" fill="#50b947" stroke="#063b3d" stroke-width="12"/><circle cx="678" cy="112" r="38" fill="#fff"/><circle cx="678" cy="112" r="25" fill="#07383d"/><circle cx="687" cy="101" r="9" fill="#fff"/>
+  <!-- cheeks and smile -->
+  <ellipse cx="335" cy="368" rx="33" ry="19" fill="url(#cheek)"/><ellipse cx="665" cy="368" rx="33" ry="19" fill="url(#cheek)"/>
+  <path d="M405 385c29 42 65 56 95 56s66-14 95-56" fill="none" stroke="#063b3d" stroke-width="17" stroke-linecap="round"/>
+  <!-- small compass pendant -->
+  <path d="M746 322c-3-18 2-31 16-33 14-1 21 9 17 20-2 7-9 10-17 13" fill="none" stroke="#063b3d" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="759" cy="390" r="54" fill="url(#compass)" stroke="#063b3d" stroke-width="12"/><circle cx="759" cy="390" r="39" fill="#fff3d2" stroke="#e98d28" stroke-width="5"/>
+  <path d="m773 362-8 27 25-8-42 44 8-27-25 8Z" fill="#d94742" stroke="#063b3d" stroke-width="4" stroke-linejoin="round"/><circle cx="759" cy="390" r="5" fill="#063b3d"/>
+  <path d="m759 356 3 8m31 26-8 3m-26 31-3-8m-31-26 8-3" stroke="#063b3d" stroke-width="5" stroke-linecap="round"/>
+</svg>
