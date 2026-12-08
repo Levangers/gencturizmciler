@@ -215,7 +215,7 @@
             <tr>
               <td class="author-name">Caner İŞCAN</td>
               <td class="article-links">
-                <a href="efeler-yolu.html">Efeler Yolu</a>, <a href="gencturizmcilerseruveninebasladı.html">Genç Turizmciler Serüvenine Başladı</a>
+                <a href="efeler-yolu.html">Efeler Yolu</a>, <a href="gencturizmcileryeniseruveninebasladı.html">Genç Turizmciler Serüvenine Başladı</a>
               </td>
               <td class="col-count"><span class="count-badge">15</span></td>
             </tr>
@@ -234,38 +234,4 @@
       <div class="footer-links">
         <a href="index.html">Ana Sayfa</a>
         <a href="hakkimizda.html">Hakkımızda</a>
-        <a href="haberler.html">Haberler</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const header = document.getElementById('site-header');
-      if (!header) return;
-
-      let lastY = window.pageYOffset;
-      let framePending = false;
-
-      function updateHeader() {
-        const currentY = window.pageYOffset;
-        const movingDown = currentY > lastY && currentY > 20;
-        const movingUp = currentY < lastY;
-
-        if (movingDown) header.classList.add('nav-hidden');
-        if (movingUp || currentY <= 20) header.classList.remove('nav-hidden');
-
-        lastY = currentY;
-        framePending = false;
-      }
-
-      window.addEventListener('scroll', function () {
-        if (!framePending) {
-          framePending = true;
-          window.requestAnimationFrame(updateHeader);
-        }
-      }, { passive: true });
-    })();
-  </script>
-</body>
-</html>
+        <a href="haberler.html">
