@@ -25,9 +25,14 @@
     nav>ul{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none}
     nav a{display:block;padding:12px 13px;border-radius:999px;font-size:14px;font-weight:800;white-space:nowrap}
     nav a:hover,nav a.active{color:var(--teal);background:#e8f3f1}
+    nav a,.nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:12px 13px;border:0;border-radius:999px;background:transparent;color:inherit;font-family:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
+    nav a:hover,nav a.active,.nav-trigger:hover,.nav-trigger.active,.nav-dropdown.open>.nav-trigger{color:var(--teal);background:#e8f3f1}
+    .nav-trigger::after{content:"▾";font-size:11px;line-height:1;transition:transform .18s ease}
+    .nav-dropdown.open>.nav-trigger::after{transform:rotate(180deg)}
     .nav-dropdown{position:relative}
     .nav-dropdown>.dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:30;min-width:210px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow)}
-    .nav-dropdown:hover>.dropdown-menu,.nav-dropdown:focus-within>.dropdown-menu{display:block}
+    .nav-dropdown.open>.dropdown-menu{display:block}
+    @media(hover:hover) and (pointer:fine){.nav-dropdown:hover>.dropdown-menu{display:block}}
     .dropdown-menu li+li{margin-top:2px}
     .dropdown-menu a{padding:9px 12px;border-radius:8px;white-space:nowrap}
     .dropdown-menu a:hover{color:var(--teal);background:#e8f3f1}
