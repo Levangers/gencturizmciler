@@ -37,21 +37,21 @@
 
     nav{min-width:0}
     nav>ul{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none}
-    nav a,.nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:12px 15px;border:0;border-radius:999px;background:transparent;color:inherit;font-size:15px;font-weight:800;white-space:nowrap;cursor:pointer}
-    nav a:hover,nav a.active,.nav-trigger:hover,.nav-trigger.active,.nav-dropdown.open>.nav-trigger{background:#e8f3f1;color:var(--teal)}
-    .nav-trigger::after{content:"▾";font-size:11px;line-height:1;transition:transform .18s ease}
-    .nav-dropdown.open>.nav-trigger::after{transform:rotate(180deg)}
+    nav a,nav .nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:12px 15px;border:0;border-radius:999px;background:transparent;color:inherit;font-size:15px;font-weight:800;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+    nav a:hover,nav a.active,nav .nav-trigger:hover,nav .nav-trigger.active,nav .nav-dropdown.open>.nav-trigger{background:#e8f3f1;color:var(--teal)}
+    nav .nav-trigger::after{content:"▾";font-size:11px;line-height:1;transition:transform .18s ease}
+    nav .nav-dropdown.open>.nav-trigger::after{transform:rotate(180deg)}
 
     /* Dropdown Menü */
-    .nav-dropdown{position:relative}
-    .dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:225px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow);z-index:60}
-    .nav-dropdown.open>.dropdown-menu{display:block}
+    nav .nav-dropdown{position:relative}
+    nav .dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:225px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow);z-index:60}
+    nav .nav-dropdown.open>.dropdown-menu{display:block}
     @media(hover:hover) and (pointer:fine){
-      .nav-dropdown:hover>.dropdown-menu,.nav-dropdown:focus-within>.dropdown-menu{display:block}
+      nav .nav-dropdown:hover>.dropdown-menu{display:block}
     }
-    .dropdown-menu li+li{margin-top:2px}
-    .dropdown-menu a{display:block;padding:9px 12px;border-radius:8px;white-space:normal;font-size:14px}
-    .dropdown-menu a:hover,.dropdown-menu a.active{color:var(--teal);background:#e8f3f1}
+    nav .dropdown-menu li+li{margin-top:2px}
+    nav .dropdown-menu a{display:block;padding:9px 12px;border-radius:8px;white-space:normal;font-size:14px}
+    nav .dropdown-menu a:hover,nav .dropdown-menu a.active{color:var(--teal);background:#e8f3f1}
 
     main{padding-top:42px;padding-bottom:40px}
     .page-card{
@@ -163,8 +163,8 @@
       .nav-inner{align-items:flex-start;flex-direction:column;gap:8px;padding-block:10px}
       nav{width:100%}
       nav>ul{flex-wrap:wrap}
-      nav a,.nav-trigger{padding:9px 12px;font-size:14px}
-      .dropdown-menu{position:static;box-shadow:none;border:0;padding-left:16px}
+      nav a,nav .nav-trigger{padding:9px 12px;font-size:14px}
+      nav .dropdown-menu{position:static;box-shadow:none;border:0;padding-left:16px}
       .brand{align-self:center;font-size:15px}
       .brand-logo{width:46px;height:42px}
       main{padding-inline:14px;padding-top:24px}
@@ -174,7 +174,7 @@
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
-      header,.nav-trigger::after{transition:none}
+      header,nav .nav-trigger::after{transition:none}
     }
   </style>
 </head>
@@ -229,4 +229,74 @@
           <tbody>
             <tr>
               <td class="author-name">
-                <a href="
+                <a href="https://www.linkedin.com/in/caner-i%C5%9Fcan-43170b441" target="_blank" rel="noopener noreferrer">Caner İŞCAN</a>
+              </td>
+              <td class="article-links">
+                <a href="efeler-yolu.html">Efeler Yolu</a>, <a href="gencturizmcileryeniseruveninebasladı.html">Genç Turizmciler Serüvenine Başladı</a>
+              </td>
+              <td class="col-count"><span class="count-badge">15</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Genç Turizmciler</div>
+        <p>Turizmin geleceğini birlikte konuşuyoruz.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="haberler.html">Haberler</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const header=document.getElementById('site-header');
+      const dropdown=document.getElementById('about-dropdown');
+      const trigger=dropdown?dropdown.querySelector('.nav-trigger'):null;
+
+      function setDropdown(open){
+        if(!dropdown||!trigger)return;
+        dropdown.classList.toggle('open',open);
+        trigger.setAttribute('aria-expanded',String(open));
+      }
+
+      if(dropdown&&trigger){
+        trigger.addEventListener('click',function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          setDropdown(!dropdown.classList.contains('open'));
+        });
+        document.addEventListener('click',function(e){
+          if(!dropdown.contains(e.target))setDropdown(false);
+        });
+        document.addEventListener('keydown',function(e){
+          if(e.key==='Escape')setDropdown(false);
+        });
+      }
+
+      if(!header)return;
+      let last=window.scrollY,ticking=false;
+      addEventListener('scroll',function(){
+        if(ticking)return;
+        ticking=true;
+        requestAnimationFrame(function(){
+          const y=window.scrollY;
+          const hide=y>last&&y>80;
+          header.classList.toggle('nav-hidden',hide);
+          if(hide)setDropdown(false);
+          last=y;
+          ticking=false;
+        });
+      },{passive:true});
+    })();
+  </script>
+</body>
+</html>
