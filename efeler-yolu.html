@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<link rel="icon" type="image/svg+xml" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Efeler Yolu: Ege'nin tarihî kültür rotası, etapları, pasaport uygulaması, gastronomisi ve Ultra Trail yarışları hakkında kapsamlı bilgi.">
@@ -13,14 +13,18 @@
 
 .topbar{background:var(--navy);color:#d8e8e6;font-size:13px}.topbar-inner,.nav-inner,main,.footer-inner{width:100%;max-width:1180px;margin-inline:auto;padding-inline:24px}.topbar-inner{height:38px;display:flex;justify-content:space-between;align-items:center}.topbar a{color:white;font-weight:700}
 
-header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);transition:transform 420ms cubic-bezier(.4,0,.2,1);transform:translateY(0);will-change:transform}header.nav-hidden{transform:translateY(-110%)}.nav-inner{min-height:88px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Georgia,serif;font-size:16px;font-weight:800}.brand-logo{width:52px;height:48px;object-fit:contain}nav>ul{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none}nav a{display:block;padding:12px 13px;border-radius:999px;font-size:14px;font-weight:800;white-space:nowrap}nav a:hover,nav a.active{color:var(--teal);background:#e8f3f1}nav a,.nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:12px 13px;border:0;border-radius:999px;background:transparent;color:inherit;font-family:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
-nav a:hover,nav a.active,.nav-trigger:hover,.nav-trigger.active,.nav-dropdown.open>.nav-trigger{color:var(--teal);background:#e8f3f1}
-.nav-trigger::after{content:"▾";font-size:11px;line-height:1;transition:transform .18s ease}
-.nav-dropdown.open>.nav-trigger::after{transform:rotate(180deg)}
-.nav-dropdown{position:relative}.dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:30;width:230px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow)}
-.nav-dropdown.open>.dropdown-menu{display:block}
-@media(hover:hover) and (pointer:fine){.nav-dropdown:hover>.dropdown-menu{display:block}}
-.dropdown-menu a{display:block;padding:9px 10px;border-radius:8px;white-space:normal}.dropdown-menu a:hover{color:var(--teal);background:#e8f3f1}.dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:60;width:230px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow)}.nav-dropdown:hover>.dropdown-menu,.nav-dropdown:focus-within>.dropdown-menu{display:block}.dropdown-menu a{padding:9px 10px;border-radius:8px;white-space:normal}.dropdown-menu a:hover{color:var(--teal);background:#e8f3f1}
+header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);transition:transform 420ms cubic-bezier(.4,0,.2,1);transform:translateY(0);will-change:transform}header.nav-hidden{transform:translateY(-110%)}.nav-inner{min-height:88px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Georgia,serif;font-size:16px;font-weight:800}.brand-logo{width:52px;height:48px;object-fit:contain}nav>ul{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none}
+nav a,nav .nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:12px 13px;border:0;border-radius:999px;background:transparent;color:inherit;font-family:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+nav a:hover,nav a.active,nav .nav-trigger:hover,nav .nav-trigger.active,nav .nav-dropdown.open>.nav-trigger{color:var(--teal);background:#e8f3f1}
+nav .nav-trigger::after{content:"\25BE";font-size:11px;line-height:1;transition:transform .18s ease}
+nav .nav-dropdown.open>.nav-trigger::after{transform:rotate(180deg)}
+nav .nav-dropdown{position:relative}
+nav .dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:60;width:230px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow)}
+nav .nav-dropdown.open>.dropdown-menu{display:block}
+@media(hover:hover) and (pointer:fine){nav .nav-dropdown:hover>.dropdown-menu{display:block}}
+nav .dropdown-menu li+li{margin-top:2px}
+nav .dropdown-menu a{display:block;padding:9px 10px;border-radius:8px;white-space:normal}
+nav .dropdown-menu a:hover,nav .dropdown-menu a.active{color:var(--teal);background:#e8f3f1}
 
 main{padding:28px 24px 80px}.hero{min-height:380px;display:flex;align-items:flex-end;padding:50px;border-radius:24px;color:white;background:linear-gradient(90deg,rgba(16,42,67,.92),rgba(16,42,67,.28)),url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85") center/cover;box-shadow:var(--shadow)}.hero-content{max-width:780px}.category{display:inline-block;margin-bottom:16px;padding:7px 12px;border-radius:999px;background:#276b3c;color:white;font-size:12px;font-weight:900;text-transform:uppercase}.hero h1{margin:0;font-family:Georgia,serif;font-size:clamp(38px,6vw,64px);line-height:1.02}.byline{margin:16px 0 0;color:#e3ecef;font-size:15px;font-weight:700}.author-credits{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;color:rgba(227,236,239,.76);font-size:13px;font-weight:400}.author-credits a{color:inherit;text-decoration:underline;text-decoration-color:rgba(227,236,239,.4);text-underline-offset:2px}.author-credits a:hover,.author-credits a:focus-visible{color:white;text-decoration-color:currentColor}
 
@@ -30,19 +34,32 @@ footer{background:var(--navy);color:white}.footer-inner{min-height:150px;display
 
 @media(max-width:680px){.topbar-inner{justify-content:center}.topbar-inner span:last-child{display:none}.nav-inner{min-height:88px;height:auto;align-items:flex-start;flex-direction:column;padding-block:10px}nav{width:100%}nav>ul{max-width:100%;flex-wrap:wrap}.brand{align-self:center}.hero{min-height:300px;padding:30px 24px;border-radius:18px}.article{margin-top:38px;padding:0;font-size:17px}.article .lead-paragraph{font-size:18px}.article h2{font-size:28px}.sources{padding:18px}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:32px}.footer-links{flex-wrap:wrap}}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header,nav .nav-trigger::after{transition:none}}
   .bottom-meter{position:fixed;left:0;right:0;bottom:0;z-index:80;height:14px;background:rgba(16,42,67,.12);border-top:1px solid rgba(16,42,67,.16);backdrop-filter:blur(4px);pointer-events:none}.bottom-meter-fill{height:100%;width:0%;background:rgba(102,119,128,.55);transition:width 80ms linear}.bottom-meter-label{position:fixed;right:14px;bottom:16px;z-index:81;padding:1px 7px;border-radius:4px;background:rgba(102,119,128,.22);color:rgba(16,42,67,.78);font-family:Georgia,serif;font-size:10px;font-weight:700;pointer-events:none}
 </style>
 </head>
 <body>
   <div class="bottom-meter" aria-hidden="true"><div class="bottom-meter-fill" id="bottom-meter-fill"></div></div>
 <div class="bottom-meter-label" id="bottom-meter-label">%0</div>
-<div class="topbar"><div class="topbar-inner"><span>Turizm dünyasından güncel haberler</span><span><a href="hakkimizda.html">Hakkımızda</a> &nbsp;•&nbsp; 2026</span></div></div>
+<div class="topbar"><div class="topbar-inner"><span>Turizm dünyasından güncel haberler</span><span><a href="hakkimizda.html">Hakkımızda</a> - 2026</span></div></div>
 <header id="site-header">
 <div class="nav-inner">
 <a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="Genç Turizmciler kurbağa maskotu"><span>Genç Turizmciler</span></a>
-<nav aria-label="Ana menü"><ul><li><a href="index.html">Ana Sayfa</a></li><li class="nav-dropdown"><a href="hakkimizda.html" aria-haspopup="true">Hakkımızda</a><ul class="dropdown-menu"><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="bolgeseltemsilciliklerimiz.html">Bölgesel Temsilciliklerimiz</a></li>
-              <li><a href="temsilciliklerimiz.html">Temsilcilikler</a></li></ul></li><li><a class="active" href="haberler.html">Haberler</a></li></ul></nav>
+<nav aria-label="Ana menü">
+  <ul>
+    <li><a href="index.html">Ana Sayfa</a></li>
+    <li class="nav-dropdown" id="about-dropdown">
+      <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="about-menu">Hakkımızda</button>
+      <ul class="dropdown-menu" id="about-menu">
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="bolgeseltemsilciliklerimiz.html">Bölgesel Temsilciliklerimiz</a></li>
+        <li><a href="temsilciliklerimiz.html">Temsilcilikler</a></li>
+        <li><a href="yazarlar.html">Yazarlarımız</a></li>
+      </ul>
+    </li>
+    <li><a class="active" href="haberler.html">Haberler</a></li>
+  </ul>
+</nav>
 </div>
 </header>
 <main>
@@ -74,11 +91,7 @@ footer{background:var(--navy);color:white}.footer-inner{min-height:150px;display
 </article>
 </main>
 
-
-
 <footer><div class="footer-inner"><div><div class="footer-brand">Genç Turizmciler</div><p>Turizmin geleceğini birlikte konuşuyoruz.</p></div><div class="footer-links"><a href="hakkimizda.html">Hakkımızda</a><a href="haberler.html">Haberler</a></div></div></footer>
-
-
 
 <script>
 (function(){
@@ -101,27 +114,47 @@ footer{background:var(--navy);color:white}.footer-inner{min-height:150px;display
   updateBottomMeter();
 })();
 (function(){
+  const header=document.getElementById('site-header');
+  const dropdown=document.getElementById('about-dropdown');
+  const trigger=dropdown?dropdown.querySelector('.nav-trigger'):null;
 
-const header=document.getElementById('site-header');
+  function setDropdown(open){
+    if(!dropdown||!trigger)return;
+    dropdown.classList.toggle('open',open);
+    trigger.setAttribute('aria-expanded',String(open));
+  }
 
-if(!header)return;
-let lastY=window.pageYOffset;
-let framePending=false;
-function update(){
-const y=window.pageYOffset;
-if(y>lastY&&y>20)header.classList.add('nav-hidden');
-else if(y<lastY||y<=20)header.classList.remove('nav-hidden');
-lastY=y;
-framePending=false;
-}
-window.addEventListener('scroll',function(){
-if(!framePending){framePending=true;window.requestAnimationFrame(update)}
-},{passive:true});
+  if(dropdown&&trigger){
+    trigger.addEventListener('click',function(e){
+      e.stopPropagation();
+      setDropdown(!dropdown.classList.contains('open'));
+    });
+    document.addEventListener('click',function(e){
+      if(!dropdown.contains(e.target))setDropdown(false);
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape')setDropdown(false);
+    });
+  }
 
+  if(!header)return;
+  let lastY=window.pageYOffset;
+  let framePending=false;
+  function update(){
+    const y=window.pageYOffset;
+    if(y>lastY&&y>20){
+      header.classList.add('nav-hidden');
+      setDropdown(false);
+    }
+    else if(y<lastY||y<=20)header.classList.remove('nav-hidden');
+    lastY=y;
+    framePending=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!framePending){framePending=true;window.requestAnimationFrame(update)}
+  },{passive:true});
 })();
-
 </script>
 
 </body>
-
 </html>
