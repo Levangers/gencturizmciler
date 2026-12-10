@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <link rel="icon" type="image/svg+xml" href="favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Hakkımızda | Genç Turizmciler</title>
@@ -10,71 +10,81 @@
     *{box-sizing:border-box}
     body{margin:0;color:var(--navy);background:var(--cream);font-family:Garamond,"Times New Roman",serif}
     a{text-decoration:none;color:inherit}
-    .topbar{background:var(--navy);color:#d8e8e6}
+    .topbar{background:var(--navy);color:#d8e8e6;font-size:13px}
     .topbar-inner,.nav-inner,main,.footer-inner{max-width:1180px;margin:auto;padding-inline:24px}
     .topbar-inner{height:38px;display:flex;justify-content:space-between;align-items:center}
+    .topbar a{color:white;font-weight:700}
     header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);transition:transform 420ms cubic-bezier(.4,0,.2,1);transform:translateY(0);will-change:transform}
     header.nav-hidden{transform:translateY(-110%)}
-    .nav-inner{height:88px;display:flex;justify-content:space-between;align-items:center}
-    .brand{display:flex;flex-direction:column;align-items:center;font-weight:800}
-    .brand-logo{width:52px;height:48px}
-    nav>ul{display:flex;gap:6px;margin:0;padding:0;list-style:none}
-    nav a{display:block;padding:12px 13px;border-radius:999px;font-weight:800}
-    nav a:hover,nav a.active{color:var(--teal);background:#e8f3f1}
-    nav a,.nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:12px 13px;border:0;border-radius:999px;background:transparent;color:inherit;font-family:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
-nav a:hover,nav a.active,.nav-trigger:hover,.nav-trigger.active,.nav-dropdown.open>.nav-trigger{color:var(--teal);background:#e8f3f1}
-.nav-trigger::after{content:"▾";font-size:11px;line-height:1;transition:transform .18s ease}
-.nav-dropdown.open>.nav-trigger::after{transform:rotate(180deg)}
-.nav-dropdown{position:relative}.dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:30;width:230px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow)}
-.nav-dropdown.open>.dropdown-menu{display:block}
-@media(hover:hover) and (pointer:fine){.nav-dropdown:hover>.dropdown-menu{display:block}}
-.dropdown-menu a{display:block;padding:9px 10px;border-radius:8px;white-space:normal}.dropdown-menu a:hover{color:var(--teal);background:#e8f3f1}
-    .dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:210px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow);z-index:60}
-    .nav-dropdown:hover>.dropdown-menu,.nav-dropdown:focus-within>.dropdown-menu{display:block}
-    .dropdown-menu li+li{margin-top:2px}
-    .dropdown-menu a{padding:9px 12px;border-radius:8px;white-space:nowrap}
-    .dropdown-menu a:hover,.dropdown-menu a.active{color:var(--teal);background:#e8f3f1}
+    .nav-inner{min-height:88px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .brand{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Georgia,serif;font-size:16px;font-weight:800}
+    .brand-logo{width:52px;height:48px;object-fit:contain}
+    nav>ul{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none}
+    nav a,nav .nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:12px 13px;border:0;border-radius:999px;background:transparent;color:inherit;font-family:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+    nav a:hover,nav a.active,nav .nav-trigger:hover,nav .nav-trigger.active,nav .nav-dropdown.open>.nav-trigger{color:var(--teal);background:#e8f3f1}
+    nav .nav-trigger::after{content:"▾";font-size:11px;line-height:1;transition:transform .18s ease}
+    nav .nav-dropdown.open>.nav-trigger::after{transform:rotate(180deg)}
+    nav .nav-dropdown{position:relative}
+    nav .dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:60;width:230px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow)}
+    nav .nav-dropdown.open>.dropdown-menu{display:block}
+    @media(hover:hover) and (pointer:fine){nav .nav-dropdown:hover>.dropdown-menu{display:block}}
+    nav .dropdown-menu li+li{margin-top:2px}
+    nav .dropdown-menu a{display:block;padding:9px 10px;border-radius:8px;white-space:normal}
+    nav .dropdown-menu a:hover,nav .dropdown-menu a.active{color:var(--teal);background:#e8f3f1}
     main{padding:48px 24px}
-    .content-card{max-width:900px;margin:auto;padding:56px;border:1px solid var(--line);border-radius:24px;background:white}
-    .content-card h1{font-size:54px}
-    .content-card h2{margin-top:32px}
-    .content-card p{font-size:18px;line-height:1.8}
-    .contact-list{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+    .content-card{max-width:900px;margin:auto;padding:56px;border:1px solid var(--line);border-radius:24px;background:white;box-shadow:var(--shadow)}
+    .content-card h1{margin:0 0 24px;font-family:Georgia,serif;font-size:clamp(36px,5vw,54px);line-height:1.08}
+    .content-card h2{margin-top:32px;font-family:Georgia,serif}
+    .content-card p{font-size:18px;line-height:1.8;color:#405351}
+    .contact-section{max-width:900px;margin:40px auto 0}
+    .contact-list{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden}
     .contact-item{padding:24px;border-right:1px solid var(--line)}
     .contact-item:last-child{border-right:0}
-    footer{background:var(--navy);color:white}
-    .footer-inner{min-height:150px;display:flex;justify-content:space-between;align-items:center}
+    .contact-item a{color:var(--teal);font-weight:700}
+    footer{margin-top:62px;background:var(--navy);color:white}
+    .footer-inner{min-height:150px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .footer-brand{font-family:Georgia,serif;font-size:21px;font-weight:800}
+    .footer-links{display:flex;gap:12px;flex-wrap:wrap}
+    .footer-links a{padding:10px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:13px}
     @media(max-width:680px){
-      .nav-inner{height:auto;flex-direction:column;align-items:flex-start;padding-block:10px}
-      .dropdown-menu{position:static;box-shadow:none;border:0;padding-left:16px}
+      .topbar-inner{justify-content:center}
+      .topbar-inner span:last-child{display:none}
+      .nav-inner{height:auto;flex-direction:column;align-items:flex-start;padding-block:10px;gap:8px}
+      nav{width:100%}
+      nav>ul{flex-wrap:wrap}
+      nav a,nav .nav-trigger{padding:9px 10px}
+      nav .dropdown-menu{position:static;box-shadow:none;border:0;padding-left:16px}
+      .brand{align-self:center}
+      .content-card{padding:32px 22px;border-radius:18px}
       .contact-list{grid-template-columns:1fr}
       .contact-item{border-right:0;border-bottom:1px solid var(--line)}
-      .footer-inner{flex-direction:column;align-items:flex-start}
+      .contact-item:last-child{border-bottom:0}
+      .footer-inner{flex-direction:column;align-items:flex-start;justify-content:center;padding-block:28px}
     }
-    @media(prefers-reduced-motion:reduce){header{transition:none}}
+    @media(prefers-reduced-motion:reduce){header,nav .nav-trigger::after{transition:none}}
   </style>
 </head>
 <body>
   <div class="topbar">
     <div class="topbar-inner">
       <span>Turizm dünyasından güncel haberler</span>
-      <a href="hakkimizda.html">Hakkımızda</a>
+      <span><a href="hakkimizda.html">Hakkımızda</a> &nbsp;•&nbsp; 2026</span>
     </div>
   </div>
 
   <header id="site-header">
     <div class="nav-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo" src="logo.png" alt="Genç Turizmciler">
+        <img class="brand-logo" src="logo.png" alt="Genç Turizmciler kurbağa maskotu">
         <span>Genç Turizmciler</span>
       </a>
       <nav aria-label="Ana menü">
         <ul>
           <li><a href="index.html">Ana Sayfa</a></li>
-          <li class="nav-dropdown">
-            <a class="active" href="hakkimizda.html">Hakkımızda</a>
-            <ul class="dropdown-menu">
-              <li><a class="active" href="hakkimizda.html">Hakkımızda</a></li>
+          <li class="nav-dropdown" id="about-dropdown">
+            <button type="button" class="nav-trigger active" aria-expanded="false" aria-controls="about-menu">Hakkımızda</button>
+            <ul class="dropdown-menu" id="about-menu">
+              <li><a class="active" href="hakkimizda.html" aria-current="page">Hakkımızda</a></li>
               <li><a href="bolgeseltemsilciliklerimiz.html">Bölgesel Temsilciliklerimiz</a></li>
               <li><a href="temsilciliklerimiz.html">Temsilcilikler</a></li>
               <li><a href="yazarlar.html">Yazarlarımız</a></li>
@@ -97,9 +107,77 @@ nav a:hover,nav a.active,.nav-trigger:hover,.nav-trigger.active,.nav-dropdown.op
       <p>Bir diğer amacımız, üniversite topluluklarını ve sivil toplum kuruluşlarını turizm çatısı altında buluşturmaktır. Üyelerimizin iyi bir turizmci olmasından önce iyi bir insan olmasını destekliyor; yerel ihtiyaçlara karşılık verebilecek, yerel kalkınmaya katkı sağlayacak sosyal sorumluluk projelerinde yer almayı hedefliyoruz. Amacımız, turizmin faydasının yerele gerçekten dokunmasıdır.</p>
     </article>
 
-    <section style="max-width:900px;margin:auto">
+    <section class="contact-section">
       <h2>İletişim</h2>
       <div class="contact-list">
         <div class="contact-item"><strong>E-posta</strong><br><a href="mailto:info@gencturizmciler.net">info@gencturizmciler.net</a></div>
-        <div class="contact-item"><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/company/gencturizmciler">Genç Turizmciler</a></div>
-        <div
+        <div class="contact-item"><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/company/gencturizmciler" target="_blank" rel="noopener noreferrer">Genç Turizmciler</a></div>
+        <div class="contact-item"><strong>Instagram</strong><br><a href="https://www.instagram.com/gencturizmciler" target="_blank" rel="noopener noreferrer">@gencturizmciler</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Genç Turizmciler</div>
+        <p>Turizmin geleceğini birlikte konuşuyoruz.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="haberler.html">Haberler</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const header = document.getElementById('site-header');
+      const dropdown = document.getElementById('about-dropdown');
+      const trigger = dropdown ? dropdown.querySelector('.nav-trigger') : null;
+
+      function setDropdown(open) {
+        if (!dropdown || !trigger) return;
+        dropdown.classList.toggle('open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+      }
+
+      if (dropdown && trigger) {
+        trigger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          setDropdown(!dropdown.classList.contains('open'));
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!dropdown.contains(e.target)) setDropdown(false);
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') setDropdown(false);
+        });
+      }
+
+      if (!header) return;
+      let lastY = window.pageYOffset, framePending = false;
+      function update() {
+        const y = window.pageYOffset;
+        if (y > lastY && y > 20) {
+          header.classList.add('nav-hidden');
+          setDropdown(false);
+        } else if (y < lastY || y <= 20) {
+          header.classList.remove('nav-hidden');
+        }
+        lastY = y;
+        framePending = false;
+      }
+      window.addEventListener('scroll', function() {
+        if (!framePending) {
+          framePending = true;
+          window.requestAnimationFrame(update);
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
