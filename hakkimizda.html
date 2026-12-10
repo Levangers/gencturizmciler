@@ -22,7 +22,7 @@
     nav>ul{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none}
     nav a,nav .nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:12px 13px;border:0;border-radius:999px;background:transparent;color:inherit;font-family:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer;touch-action:manipulation}
     nav a:hover,nav a.active,nav .nav-trigger:hover,nav .nav-trigger.active,nav .nav-dropdown.open>.nav-trigger{color:var(--teal);background:#e8f3f1}
-    nav .nav-trigger::after{content:"▾";font-size:11px;line-height:1;transition:transform .18s ease}
+    nav .nav-trigger::after{content:"\25BE";font-size:11px;line-height:1;transition:transform .18s ease}
     nav .nav-dropdown.open>.nav-trigger::after{transform:rotate(180deg)}
     nav .nav-dropdown{position:relative}
     nav .dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:60;width:230px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow)}
@@ -68,7 +68,7 @@
   <div class="topbar">
     <div class="topbar-inner">
       <span>Turizm dünyasından güncel haberler</span>
-      <span><a href="hakkimizda.html">Hakkımızda</a> &nbsp;•&nbsp; 2026</span>
+      <span><a href="hakkimizda.html">Hakkımızda</a> - 2026</span>
     </div>
   </div>
 
@@ -84,7 +84,7 @@
           <li class="nav-dropdown" id="about-dropdown">
             <button type="button" class="nav-trigger active" aria-expanded="false" aria-controls="about-menu">Hakkımızda</button>
             <ul class="dropdown-menu" id="about-menu">
-              <li><a class="active" href="hakkimizda.html" aria-current="page">Hakkımızda</a></li>
+              <li><a class="active" href="hakkimizda.html">Hakkımızda</a></li>
               <li><a href="bolgeseltemsilciliklerimiz.html">Bölgesel Temsilciliklerimiz</a></li>
               <li><a href="temsilciliklerimiz.html">Temsilcilikler</a></li>
               <li><a href="yazarlar.html">Yazarlarımız</a></li>
