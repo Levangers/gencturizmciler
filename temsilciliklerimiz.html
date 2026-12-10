@@ -28,20 +28,34 @@
     .page-intro p{margin:0 0 14px}
     .page-intro p:last-child{margin-bottom:0}
 
-    .table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+    /* Açılır Bölge Menüsü */
+    .region-accordion{display:grid;gap:14px}
+    .region-box{border:1px solid var(--line);border-radius:16px;background:var(--white);overflow:hidden;transition:box-shadow .2s ease}
+    .region-box[open]{box-shadow:0 10px 28px rgba(16,42,67,.07)}
+    .region-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;background:#edf5f3;color:var(--navy);font-family:Georgia,serif;font-size:20px;font-weight:800;cursor:pointer;user-select:none;transition:background .18s ease,color .18s ease}
+    .region-summary::-webkit-details-marker{display:none}
+    .region-summary:hover,.region-box[open]>.region-summary{background:var(--navy);color:white}
+    .region-summary-left{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+    .region-count{padding:4px 11px;border-radius:999px;background:rgba(8,127,120,.14);color:var(--teal);font-family:Garamond,"Times New Roman",serif;font-size:14px;font-weight:800;transition:background .18s ease,color .18s ease}
+    .region-summary:hover .region-count,.region-box[open]>.region-summary .region-count{background:rgba(255,255,255,.16);color:#d8e8e6}
+    .region-arrow{font-size:14px;transition:transform .2s ease}
+    .region-box[open]>.region-summary .region-arrow{transform:rotate(180deg)}
+
+    .region-body{padding:22px 24px;background:var(--white)}
+    .table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
     table{width:100%;border-collapse:collapse;text-align:left;background:var(--white)}
-    thead{background:#edf5f3;border-bottom:1px solid var(--line)}
-    th{padding:16px 20px;font-size:15px;font-weight:800;color:var(--teal);white-space:nowrap}
-    td{padding:18px 20px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.6;color:#2d3e3c;vertical-align:top}
+    thead{background:#fafcfb;border-bottom:1px solid var(--line)}
+    th{padding:14px 18px;font-size:15px;font-weight:800;color:var(--teal);white-space:nowrap}
+    td{padding:16px 18px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.6;color:#2d3e3c;vertical-align:top}
     tbody tr:last-child td{border-bottom:0}
     tbody tr:hover{background:#fafcfb}
-    .region-badge{display:inline-block;padding:5px 12px;border-radius:999px;background:#e8f3f1;color:var(--teal);font-weight:800;font-size:14px;white-space:nowrap}
     .city-name{font-weight:800;color:var(--navy);white-space:nowrap}
     .uni-name{font-weight:800;color:var(--navy)}
     .club-list{margin:0;padding-left:18px;color:#2d3e3c}
     .club-list li+li{margin-top:6px}
     .club-list a{color:var(--navy);border-bottom:1px dashed rgba(8,127,120,.45);transition:color .2s ease,border-color .2s ease}
     .club-list a:hover{color:var(--teal);border-bottom-color:var(--teal)}
+    .empty-note{margin:0;color:var(--muted);font-size:16px}
 
     footer{margin-top:62px;background:var(--navy);color:white}.footer-inner{min-height:140px;display:flex;align-items:center;justify-content:space-between;gap:24px}.footer-brand{font-family:Georgia,serif;font-size:21px;font-weight:800}.footer-links{display:flex;gap:12px}.footer-links a{padding:10px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:13px}
 
@@ -53,10 +67,12 @@
       .brand{align-self:center}
       main{padding-inline:14px;padding-top:24px}
       .page-card{padding:32px 22px;border-radius:18px}
-      th,td{padding:14px 14px;font-size:15px}
+      .region-summary{padding:15px 18px;font-size:18px}
+      .region-body{padding:16px}
+      th,td{padding:12px 14px;font-size:15px}
       .footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:28px}.footer-links{flex-wrap:wrap}
     }
-    @media(prefers-reduced-motion:reduce){header,.nav-trigger::after{transition:none}}
+    @media(prefers-reduced-motion:reduce){header,.nav-trigger::after,.region-summary,.region-arrow{transition:none}}
   </style>
 </head>
 <body>
@@ -93,31 +109,107 @@
         <p>Temsilciliklerin amacı; akademik, sivil ve organizasyonel anlamda birlik oluşturmak ve temsilciliklerin kurduğu bağlantılar ile örgütlenme ağından toplu olarak faydalanılmasını sağlamaktır.</p>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Bölge</th>
-              <th>Şehir</th>
-              <th>Üniversite</th>
-              <th>Topluluklar</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="region-badge">Ege Bölgesi</span></td>
-              <td class="city-name">İzmir</td>
-              <td class="uni-name">İzmir Kâtip Çelebi Üniversitesi</td>
-              <td>
-                <ul class="club-list">
-                  <li>Tarih ve Kültür Topluluğu</li>
-                  <li><a href="https://www.instagram.com/ikcutiartopluluk" target="_blank" rel="noopener noreferrer">Türk-İslam Arkeolojisi Topluluğu</a></li>
-                  <li><a href="https://www.instagram.com/ikcukulturveturizm" target="_blank" rel="noopener noreferrer">Kültür ve Turizm Topluluğu</a></li>
-                </ul>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="region-accordion">
+        <details class="region-box" open>
+          <summary class="region-summary">
+            <span class="region-summary-left">
+              <span>Ege Bölgesi</span>
+              <span class="region-count">1 Üniversite · 3 Topluluk</span>
+            </span>
+            <span class="region-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="region-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Şehir</th>
+                    <th>Üniversite</th>
+                    <th>Topluluklar</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="city-name">İzmir</td>
+                    <td class="uni-name">İzmir Kâtip Çelebi Üniversitesi</td>
+                    <td>
+                      <ul class="club-list">
+                        <li>Tarih ve Kültür Topluluğu</li>
+                        <li><a href="https://www.instagram.com/ikcutiartopluluk" target="_blank" rel="noopener noreferrer">Türk-İslam Arkeolojisi Topluluğu</a></li>
+                        <li><a href="https://www.instagram.com/ikcukulturveturizm" target="_blank" rel="noopener noreferrer">Kültür ve Turizm Topluluğu</a></li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="region-box">
+          <summary class="region-summary">
+            <span class="region-summary-left">
+              <span>Marmara Bölgesi</span>
+              <span class="region-count">Başvurular Devam Ediyor</span>
+            </span>
+            <span class="region-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="region-body">
+            <p class="empty-note">Bu bölgedeki üniversite ve öğrenci topluluğu başvuruları değerlendirme aşamasındadır.</p>
+          </div>
+        </details>
+
+        <details class="region-box">
+          <summary class="region-summary">
+            <span class="region-summary-left">
+              <span>Akdeniz Bölgesi</span>
+              <span class="region-count">Başvurular Devam Ediyor</span>
+            </span>
+            <span class="region-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="region-body">
+            <p class="empty-note">Bu bölgedeki üniversite ve öğrenci topluluğu başvuruları değerlendirme aşamasındadır.</p>
+          </div>
+        </details>
+
+        <details class="region-box">
+          <summary class="region-summary">
+            <span class="region-summary-left">
+              <span>İç Anadolu Bölgesi</span>
+              <span class="region-count">Başvurular Devam Ediyor</span>
+            </span>
+            <span class="region-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="region-body">
+            <p class="empty-note">Bu bölgedeki üniversite ve öğrenci topluluğu başvuruları değerlendirme aşamasındadır.</p>
+          </div>
+        </details>
+
+        <details class="region-box">
+          <summary class="region-summary">
+            <span class="region-summary-left">
+              <span>Karadeniz Bölgesi</span>
+              <span class="region-count">Başvurular Devam Ediyor</span>
+            </span>
+            <span class="region-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="region-body">
+            <p class="empty-note">Bu bölgedeki üniversite ve öğrenci topluluğu başvuruları değerlendirme aşamasındadır.</p>
+          </div>
+        </details>
+
+        <details class="region-box">
+          <summary class="region-summary">
+            <span class="region-summary-left">
+              <span>Doğu ve Güneydoğu Anadolu Bölgesi</span>
+              <span class="region-count">Başvurular Devam Ediyor</span>
+            </span>
+            <span class="region-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="region-body">
+            <p class="empty-note">Bu bölgedeki üniversite ve öğrenci topluluğu başvuruları değerlendirme aşamasındadır.</p>
+          </div>
+        </details>
       </div>
     </section>
   </main>
