@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <link rel="icon" type="image/svg+xml" href="favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Genç Turizmciler yazar kadrosu, katkıda bulunulan başlıca yazılar ve yayın sayıları.">
@@ -111,6 +111,15 @@
       color:var(--navy);
       white-space:nowrap;
     }
+    .author-name a{
+      color:var(--navy);
+      border-bottom:1px dashed rgba(8,127,120,.45);
+      transition:color .2s ease, border-color .2s ease;
+    }
+    .author-name a:hover{
+      color:var(--teal);
+      border-bottom-color:var(--teal);
+    }
     .article-links a{
       color:var(--navy);
       border-bottom:1px dashed rgba(8,127,120,.45);
@@ -213,7 +222,9 @@
           </thead>
           <tbody>
             <tr>
-              <td class="author-name">Caner İŞCAN</td>
+              <td class="author-name">
+                <a href="https://www.linkedin.com/in/caner-i%C5%9Fcan-43170b441" target="_blank" rel="noopener noreferrer">Caner İŞCAN</a>
+              </td>
               <td class="article-links">
                 <a href="efeler-yolu.html">Efeler Yolu</a>, <a href="gencturizmcileryeniseruveninebasladı.html">Genç Turizmciler Serüvenine Başladı</a>
               </td>
@@ -234,4 +245,9 @@
       <div class="footer-links">
         <a href="index.html">Ana Sayfa</a>
         <a href="hakkimizda.html">Hakkımızda</a>
-        <a href="haberler.html">
+        <a href="haberler.html">Haberler</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
