@@ -7,193 +7,65 @@
   <meta name="description" content="Genç Turizmciler üniversite temsilcilikleri ve iş birliği yapılan öğrenci toplulukları.">
   <title>Temsilcilikler | Genç Turizmciler</title>
   <style>
-    :where(body, body *) { font-family: Garamond, "Times New Roman", serif !important; }
-    :root{
-      --navy:#102a43;
-      --teal:#087f78;
-      --coral:#e76f51;
-      --cream:#f7f5ef;
-      --white:#fff;
-      --muted:#667780;
-      --line:#dde4e3;
-      --shadow:0 18px 50px rgba(16,42,67,.10);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;color:var(--navy);background:var(--cream)}
-    a{color:inherit;text-decoration:none}
-
-    .topbar{background:var(--navy);color:#d8e8e6;font-size:13px}
-    .topbar-inner,.nav-inner,main,.footer-inner{max-width:1180px;margin-inline:auto;padding-inline:24px}
-    .topbar-inner{min-height:38px;display:flex;align-items:center;justify-content:space-between}
-    .topbar a{color:white;font-weight:700}
-
-    header{background:rgba(255,255,255,.97);position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);transition:transform 420ms cubic-bezier(.4,0,.2,1);transform:translateY(0);will-change:transform}
-    header.nav-hidden{transform:translateY(-110%)}
-    .nav-inner{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex-shrink:0;font-family:Georgia,serif;font-size:16px;font-weight:800;line-height:1.2}
-    .brand-logo{display:block;width:52px;height:48px;object-fit:contain}
-    .brand-name{white-space:nowrap}
-
-    nav{min-width:0}
+    :root{--navy:#102a43;--teal:#087f78;--coral:#e76f51;--cream:#f7f5ef;--white:#fff;--muted:#667780;--line:#dde4e3;--shadow:0 18px 50px rgba(16,42,67,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--navy);background:var(--cream);font-family:Garamond,"Times New Roman",serif}a{color:inherit;text-decoration:none}
+    .topbar{background:var(--navy);color:#d8e8e6;font-size:13px}.topbar-inner,.nav-inner,main,.footer-inner{width:100%;max-width:1180px;margin-inline:auto;padding-inline:24px}.topbar-inner{height:38px;display:flex;align-items:center;justify-content:space-between}.topbar a{color:white;font-weight:700}
+    header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);transition:transform 420ms cubic-bezier(.4,0,.2,1);will-change:transform}header.nav-hidden{transform:translateY(-110%)}.nav-inner{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Georgia,serif;font-size:16px;font-weight:800}.brand-logo{width:52px;height:48px;object-fit:contain}
     nav>ul{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none}
-    nav a,nav .nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:12px 15px;border:0;border-radius:999px;background:transparent;color:inherit;font-size:15px;font-weight:800;white-space:nowrap;cursor:pointer;touch-action:manipulation}
-    nav a:hover,nav a.active,nav .nav-trigger:hover,nav .nav-trigger.active,nav .nav-dropdown.open>.nav-trigger{background:#e8f3f1;color:var(--teal)}
-    nav .nav-trigger::after{content:"▾";font-size:11px;line-height:1;transition:transform .18s ease}
-    nav .nav-dropdown.open>.nav-trigger::after{transform:rotate(180deg)}
+    nav a,.nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:12px 13px;border:0;border-radius:999px;background:transparent;color:inherit;font-family:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
+    nav a:hover,nav a.active,.nav-trigger:hover,.nav-trigger.active,.nav-dropdown.open>.nav-trigger{color:var(--teal);background:#e8f3f1}
+    .nav-trigger::after{content:"▾";font-size:11px;line-height:1;transition:transform .18s ease}
+    .nav-dropdown.open>.nav-trigger::after{transform:rotate(180deg)}
+    .nav-dropdown{position:relative}.dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:30;width:230px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow)}
+    .nav-dropdown.open>.dropdown-menu{display:block}
+    @media(hover:hover) and (pointer:fine){.nav-dropdown:hover>.dropdown-menu{display:block}}
+    .dropdown-menu a{display:block;padding:9px 10px;border-radius:8px;white-space:normal}.dropdown-menu a:hover,.dropdown-menu a.active{color:var(--teal);background:#e8f3f1}
 
-    /* Dropdown Menü */
-    nav .nav-dropdown{position:relative}
-    nav .dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:225px;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow);z-index:60}
-    nav .nav-dropdown.open>.dropdown-menu{display:block}
-    @media(hover:hover) and (pointer:fine){
-      nav .nav-dropdown:hover>.dropdown-menu{display:block}
-    }
-    nav .dropdown-menu li+li{margin-top:2px}
-    nav .dropdown-menu a{display:block;padding:9px 12px;border-radius:8px;white-space:normal;font-size:14px}
-    nav .dropdown-menu a:hover,nav .dropdown-menu a.active{color:var(--teal);background:#e8f3f1}
+    main{padding-top:42px;padding-bottom:80px}
+    .page-card{max-width:920px;margin-inline:auto;padding:52px 56px;border:1px solid var(--line);border-radius:24px;background:var(--white);box-shadow:var(--shadow)}
+    .page-card h1{margin:0 0 18px;font-family:Georgia,serif;font-size:clamp(38px,5vw,54px);line-height:1.08;letter-spacing:-.03em;color:var(--navy)}
+    .page-intro{margin:0 0 34px;color:#405351;font-size:18px;line-height:1.7}
+    .page-intro p{margin:0 0 14px}
+    .page-intro p:last-child{margin-bottom:0}
 
-    main{padding-top:42px;padding-bottom:40px}
-    .page-card{
-      max-width:920px;
-      margin-inline:auto;
-      padding:52px 56px;
-      border:1px solid var(--line);
-      border-radius:24px;
-      background:var(--white);
-      box-shadow:var(--shadow);
-    }
-    .page-card h1{
-      margin:0 0 18px;
-      font-family:Georgia,serif;
-      font-size:clamp(38px,5vw,54px);
-      line-height:1.08;
-      letter-spacing:-.03em;
-      color:var(--navy);
-    }
-    .page-intro{
-      margin:0 0 34px;
-      color:#405351;
-      font-size:18px;
-      line-height:1.7;
-    }
-    .page-intro p{
-      margin:0 0 14px;
-    }
-    .page-intro p:last-child{
-      margin-bottom:0;
-    }
-
-    .table-wrap{
-      width:100%;
-      overflow-x:auto;
-      border:1px solid var(--line);
-      border-radius:16px;
-    }
-    table{
-      width:100%;
-      border-collapse:collapse;
-      text-align:left;
-      background:var(--white);
-    }
-    thead{
-      background:#edf5f3;
-      border-bottom:1px solid var(--line);
-    }
-    th{
-      padding:16px 20px;
-      font-size:15px;
-      font-weight:800;
-      color:var(--teal);
-      white-space:nowrap;
-    }
-    td{
-      padding:18px 20px;
-      border-bottom:1px solid var(--line);
-      font-size:17px;
-      line-height:1.6;
-      color:#2d3e3c;
-      vertical-align:top;
-    }
+    .table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+    table{width:100%;border-collapse:collapse;text-align:left;background:var(--white)}
+    thead{background:#edf5f3;border-bottom:1px solid var(--line)}
+    th{padding:16px 20px;font-size:15px;font-weight:800;color:var(--teal);white-space:nowrap}
+    td{padding:18px 20px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.6;color:#2d3e3c;vertical-align:top}
     tbody tr:last-child td{border-bottom:0}
     tbody tr:hover{background:#fafcfb}
-    .region-badge{
-      display:inline-block;
-      padding:5px 12px;
-      border-radius:999px;
-      background:#e8f3f1;
-      color:var(--teal);
-      font-weight:800;
-      font-size:14px;
-      white-space:nowrap;
-    }
-    .city-name{
-      font-weight:800;
-      color:var(--navy);
-      white-space:nowrap;
-    }
-    .uni-name{
-      font-weight:800;
-      color:var(--navy);
-    }
-    .club-list{
-      margin:0;
-      padding-left:18px;
-      color:#2d3e3c;
-    }
-    .club-list li+li{
-      margin-top:6px;
-    }
-    .club-list a{
-      color:var(--navy);
-      border-bottom:1px dashed rgba(8,127,120,.45);
-      transition:color .2s ease, border-color .2s ease;
-    }
-    .club-list a:hover{
-      color:var(--teal);
-      border-bottom-color:var(--teal);
-    }
+    .region-badge{display:inline-block;padding:5px 12px;border-radius:999px;background:#e8f3f1;color:var(--teal);font-weight:800;font-size:14px;white-space:nowrap}
+    .city-name{font-weight:800;color:var(--navy);white-space:nowrap}
+    .uni-name{font-weight:800;color:var(--navy)}
+    .club-list{margin:0;padding-left:18px;color:#2d3e3c}
+    .club-list li+li{margin-top:6px}
+    .club-list a{color:var(--navy);border-bottom:1px dashed rgba(8,127,120,.45);transition:color .2s ease,border-color .2s ease}
+    .club-list a:hover{color:var(--teal);border-bottom-color:var(--teal)}
 
-    footer{margin-top:62px;background:var(--navy);color:white}
-    .footer-inner{min-height:150px;display:flex;align-items:center;justify-content:space-between;gap:28px}
-    .footer-brand{font-family:Georgia,serif;font-size:21px;font-weight:800}
-    .footer-links{display:flex;flex-wrap:wrap;gap:12px}
-    .footer-links a{padding:10px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:13px}
+    footer{margin-top:62px;background:var(--navy);color:white}.footer-inner{min-height:140px;display:flex;align-items:center;justify-content:space-between;gap:24px}.footer-brand{font-family:Georgia,serif;font-size:21px;font-weight:800}.footer-links{display:flex;gap:12px}.footer-links a{padding:10px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:13px}
 
     @media(max-width:720px){
-      .topbar-inner{justify-content:center}
-      .topbar-inner span:last-child{display:none}
+      .topbar-inner{justify-content:center}.topbar-inner span:last-child{display:none}
       .nav-inner{align-items:flex-start;flex-direction:column;gap:8px;padding-block:10px}
-      nav{width:100%}
-      nav>ul{flex-wrap:wrap}
-      nav a,nav .nav-trigger{padding:9px 12px;font-size:14px}
-      nav .dropdown-menu{position:static;box-shadow:none;border:0;padding-left:16px}
-      .brand{align-self:center;font-size:15px}
-      .brand-logo{width:46px;height:42px}
+      nav{width:100%;overflow:visible}nav>ul{width:max-content;max-width:100%;flex-wrap:wrap}
+      nav a,.nav-trigger{padding:9px 10px}
+      .brand{align-self:center}
       main{padding-inline:14px;padding-top:24px}
       .page-card{padding:32px 22px;border-radius:18px}
-      th, td{padding:14px 14px;font-size:15px}
-      .footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:32px}
+      th,td{padding:14px 14px;font-size:15px}
+      .footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:28px}.footer-links{flex-wrap:wrap}
     }
-    @media(prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}
-      header,nav .nav-trigger::after{transition:none}
-    }
+    @media(prefers-reduced-motion:reduce){header,.nav-trigger::after{transition:none}}
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <span>Turizm dünyasından güncel haberler</span>
-      <span><a href="hakkimizda.html">Hakkımızda</a> &nbsp;•&nbsp; 2026</span>
-    </div>
-  </div>
-
+  <div class="topbar"><div class="topbar-inner"><span>Turizm dünyasından güncel haberler</span><span><a href="hakkimizda.html">Hakkımızda</a> &nbsp;•&nbsp; 2026</span></div></div>
   <header id="site-header">
     <div class="nav-inner">
       <a class="brand" href="index.html">
         <img class="brand-logo" src="logo.png" alt="Genç Turizmciler kurbağa maskotu">
-        <span class="brand-name">Genç Turizmciler</span>
+        <span>Genç Turizmciler</span>
       </a>
       <nav aria-label="Ana menü">
         <ul>
@@ -250,60 +122,54 @@
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">Genç Turizmciler</div>
-        <p>Turizmin geleceğini birlikte konuşuyoruz.</p>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Ana Sayfa</a>
-        <a href="hakkimizda.html">Hakkımızda</a>
-        <a href="haberler.html">Haberler</a>
-      </div>
-    </div>
-  </footer>
+  <footer><div class="footer-inner"><div><div class="footer-brand">Genç Turizmciler</div><p>Turizmin geleceğini birlikte konuşuyoruz.</p></div><div class="footer-links"><a href="hakkimizda.html">Hakkımızda</a><a href="haberler.html">Haberler</a></div></div></footer>
 
   <script>
     (function(){
-      const header=document.getElementById('site-header');
-      const dropdown=document.getElementById('about-dropdown');
-      const trigger=dropdown?dropdown.querySelector('.nav-trigger'):null;
+      const header = document.getElementById('site-header');
+      const dropdown = document.getElementById('about-dropdown');
+      const trigger = dropdown ? dropdown.querySelector('.nav-trigger') : null;
 
-      function setDropdown(open){
-        if(!dropdown||!trigger)return;
-        dropdown.classList.toggle('open',open);
-        trigger.setAttribute('aria-expanded',String(open));
+      function setDropdown(open) {
+        if (!dropdown || !trigger) return;
+        dropdown.classList.toggle('open', open);
+        trigger.setAttribute('aria-expanded', String(open));
       }
 
-      if(dropdown&&trigger){
-        trigger.addEventListener('click',function(e){
-          e.preventDefault();
+      if (dropdown && trigger) {
+        trigger.addEventListener('click', function(e) {
           e.stopPropagation();
           setDropdown(!dropdown.classList.contains('open'));
         });
-        document.addEventListener('click',function(e){
-          if(!dropdown.contains(e.target))setDropdown(false);
+
+        document.addEventListener('click', function(e) {
+          if (!dropdown.contains(e.target)) setDropdown(false);
         });
-        document.addEventListener('keydown',function(e){
-          if(e.key==='Escape')setDropdown(false);
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') setDropdown(false);
         });
       }
 
-      if(!header)return;
-      let last=window.scrollY,ticking=false;
-      addEventListener('scroll',function(){
-        if(ticking)return;
-        ticking=true;
-        requestAnimationFrame(function(){
-          const y=window.scrollY;
-          const hide=y>last&&y>80;
-          header.classList.toggle('nav-hidden',hide);
-          if(hide)setDropdown(false);
-          last=y;
-          ticking=false;
-        });
-      },{passive:true});
+      if (!header) return;
+      let lastY = window.pageYOffset, framePending = false;
+      function update() {
+        const y = window.pageYOffset;
+        if (y > lastY && y > 20) {
+          header.classList.add('nav-hidden');
+          setDropdown(false);
+        } else if (y < lastY || y <= 20) {
+          header.classList.remove('nav-hidden');
+        }
+        lastY = y;
+        framePending = false;
+      }
+      window.addEventListener('scroll', function() {
+        if (!framePending) {
+          framePending = true;
+          window.requestAnimationFrame(update);
+        }
+      }, { passive: true });
     })();
   </script>
 </body>
