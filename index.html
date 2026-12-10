@@ -158,6 +158,28 @@
   <script>
     (function(){
       const header=document.querySelector('header');
+      const dropdown=document.getElementById('about-dropdown');
+      const trigger=dropdown?dropdown.querySelector('.nav-trigger'):null;
+
+      function setDropdown(open){
+        if(!dropdown||!trigger)return;
+        dropdown.classList.toggle('open',open);
+        trigger.setAttribute('aria-expanded',String(open));
+      }
+
+      if(dropdown&&trigger){
+        trigger.addEventListener('click',function(e){
+          e.stopPropagation();
+          setDropdown(!dropdown.classList.contains('open'));
+        });
+        document.addEventListener('click',function(e){
+          if(!dropdown.contains(e.target))setDropdown(false);
+        });
+        document.addEventListener('keydown',function(e){
+          if(e.key==='Escape')setDropdown(false);
+        });
+      }
+
       if(!header)return;
       let last=window.scrollY,ticking=false;
       addEventListener('scroll',function(){
@@ -165,7 +187,9 @@
         ticking=true;
         requestAnimationFrame(function(){
           const y=window.scrollY;
-          header.classList.toggle('nav-hidden',y>last&&y>80);
+          const hide=y>last&&y>80;
+          header.classList.toggle('nav-hidden',hide);
+          if(hide)setDropdown(false);
           last=y;
           ticking=false;
         });
