@@ -133,6 +133,15 @@
     .club-list li+li{
       margin-top:6px;
     }
+    .club-list a{
+      color:var(--navy);
+      border-bottom:1px dashed rgba(8,127,120,.45);
+      transition:color .2s ease, border-color .2s ease;
+    }
+    .club-list a:hover{
+      color:var(--teal);
+      border-bottom-color:var(--teal);
+    }
 
     footer{margin-top:62px;background:var(--navy);color:white}
     .footer-inner{min-height:150px;display:flex;align-items:center;justify-content:space-between;gap:28px}
@@ -182,7 +191,7 @@
             <a class="active" href="hakkimizda.html">Hakkımızda</a>
             <ul class="dropdown-menu">
               <li><a href="hakkimizda.html">Hakkımızda</a></li>
-              <li><a href="bolgeseltemsilciliklerimiz.html">Bölgesel Temsilciliklerimiz</a></li>
+              <li><a href="bolgeseltemsilcilikler.html">Bölgesel Temsilciliklerimiz</a></li>
               <li><a class="active" href="temsilciliklerimiz.html">Temsilcilikler</a></li>
               <li><a href="yazarlar.html">Yazarlarımız</a></li>
             </ul>
@@ -218,8 +227,8 @@
               <td>
                 <ul class="club-list">
                   <li>Tarih ve Kültür Topluluğu</li>
-                  <li>Türk-İslam Arkeolojisi Topluluğu</li>
-                  <li>Kültür ve Turizm Topluluğu</li>
+                  <li><a href="https://www.instagram.com/ikcutiartopluluk" target="_blank" rel="noopener noreferrer">Türk-İslam Arkeolojisi Topluluğu</a></li>
+                  <li><a href="https://www.instagram.com/ikcukulturveturizm" target="_blank" rel="noopener noreferrer">Kültür ve Turizm Topluluğu</a></li>
                 </ul>
               </td>
             </tr>
